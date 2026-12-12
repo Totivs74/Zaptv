@@ -1,91 +1,367 @@
-#EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_PLEX1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz"
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/trt-1-tr.png" tvg-id="TRT.1.HD.tr" tvg-name="TRT 1" group-title="TR - GENEL",TRT 1
-https://tv-trt1.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/kanal-d-tr.png" tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" group-title="TR - GENEL",Kanal D
-https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/show-tr.png" tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" group-title="TR - GENEL",Show TV
-https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/atv-tr.png" tvg-id="ATV.HD.tr" tvg-name="ATV" group-title="TR - GENEL",ATV
+#EXTM3U
+#EXTINF:-1 tvg-id="ATV.tr" tvg-name="ATV" tvg-logo="https://i.ibb.co/DwFJ0vn/atv.png" group-title="Turkish General",ATV
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8
+#EXTINF:-1 tvg-id="ATV.tr" tvg-name="ATV" tvg-logo="https://i.ibb.co/DwFJ0vn/atv.png" group-title="Turkish General",ATV (Source 2)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
+#EXTINF:-1 tvg-id="ATV.tr" tvg-name="ATV" tvg-logo="https://i.ibb.co/DwFJ0vn/atv.png" group-title="Turkish General",ATV (Source 3)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_360p.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/star-tv-tr.png" tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" group-title="TR - GENEL",Star TV
-https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web&ce=3
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/tv8-tr.png" tvg-id="TV8.HD.tr" tvg-name="TV8" group-title="TR - GENEL",TV8
-https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/tv85-tr.png" tvg-id="TV8,5.HD.tr" tvg-name="TV8.5" group-title="TR - GENEL",TV8.5
-https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8bucuk/tv8bucuk.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/360-tr.png" tvg-id="360.HD.tr" tvg-name="360" group-title="TR - GENEL",360
-https://turkmedya-live.ercdn.net/tv360/tv360.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/show-max-tr.png" tvg-id="SHOW.MAX.fr" tvg-name="Show Max" group-title="TR - GENEL",Show Max
+#EXTINF:-1 tvg-id="CNBC-E.tr" tvg-name="CNBC-E" tvg-logo="https://i.ibb.co/5FjLh2Z/cnbc-e.png" group-title="Turkish General",CNBC-E
+https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="DMAX" tvg-logo="" group-title="Turkish General",DMAX
+http://dygvideo.dygdigital.com/live/hls/dmaxdai?m3u8
+#EXTINF:-1 tvg-id="EuroD.tr" tvg-name="Euro D" tvg-logo="https://i.ibb.co/jMQTJmh/euro-d.png" group-title="Turkish General",Euro D
+https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/track_4_1000/playlist.m3u8
+#EXTINF:-1 tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" tvg-logo="https://i.ibb.co/hf2mSz5/kanal-d.png" group-title="Turkish General",Kanal D
+https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
+#EXTINF:-1 tvg-id="Fox.tr" tvg-name="NOW" tvg-logo="https://i.ibb.co/QvTPfhs/now.png" group-title="Turkish General",NOW
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
+#EXTINF:-1 tvg-id="SHOW.MAX.fr" tvg-name="Show Max" tvg-logo="https://i.ibb.co/qJnvXJQ/show-max.png" group-title="Turkish General",Show Max
 https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showmax/showmax.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/trt-world-tr.png" tvg-id="TRT.WORLD.HD.tr" tvg-name="TRT World" group-title="TR - GENEL",TRT World
-https://tv-trtworld.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/halk-tv-tr.png" tvg-id="HALK.TV.tr" tvg-name="Halk TV" group-title="TR - HABER",Halk TV
-https://halktv.daioncdn.net/halktv/halktv_360p.m3u8?sid=836oghq51cw9&app=c86957d3-74a7-44da-9ad2-dc358c769609&ce=3
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/a-haber-tr.png" tvg-id="A.HABER.HD.tr" tvg-name="A Haber" group-title="TR - HABER",A Haber
+#EXTINF:-1 tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.ibb.co/Rv0rWhZ/show.png" group-title="Turkish General",Show TV
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8
+#EXTINF:-1 tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.ibb.co/Rv0rWhZ/show.png" group-title="Turkish General",Show TV (Source 2)
+https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558
+#EXTINF:-1 tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.ibb.co/hY3Z8zx/star-tv.png" group-title="Turkish General",Star TV
+https://dogus.daioncdn.net/startv/startv.m3u8?ce=3&app=1740db13-3ee9-4858-8d2c-b1a9cfaa3718
+#EXTINF:-1 tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.ibb.co/hY3Z8zx/star-tv.png" group-title="Turkish General",Star TV (Source 2)
+https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web&ce=3
+#EXTINF:-1 tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.ibb.co/hY3Z8zx/star-tv.png" group-title="Turkish General",Star TV (Source 3)
+https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4
+#EXTINF:-1 tvg-id="Teve2.tr" tvg-name="Teve2" tvg-logo="https://i.ibb.co/JRpJc2P/teve2.png" group-title="Turkish General",Teve2
+https://live.duhnet.tv/S2/HLS_LIVE/teve2np/track_4_1000/playlist.m3u8
+#EXTINF:-1 tvg-id="Teve2.tr" tvg-name="Teve2" tvg-logo="https://i.ibb.co/JRpJc2P/teve2.png" group-title="Turkish General",Teve2 (Source 2)
+https://ackaxsqacw.turknet.ercdn.net/ozfkfbbjba/teve2/teve2.m3u8
+#EXTINF:-1 tvg-id="Tivi6.tr" tvg-name="Tivi 6" tvg-logo="https://i.ibb.co/9H3DMWz/tivi6.png" group-title="Turkish General",Tivi 6
+https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="TLC" tvg-logo="" group-title="Turkish General",TLC
+http://dygvideo.dygdigital.com/live/hls/tlctvdai?m3u8
+#EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk" tvg-logo="https://i.ibb.co/zN1BK38/trt-turk.png" group-title="Turkish General",TRT Türk
+https://tv-trtturk.medya.trt.com.tr/master_720.m3u8
+#EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk" tvg-logo="https://i.ibb.co/zN1BK38/trt-turk.png" group-title="Turkish General",TRT Türk (Source 2)
+https://tv-trtturk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="TV1" tvg-logo="" group-title="Turkish General",TV1
+https://edge1.socialsmart.tv/tv1/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="TV8.HD.tr" tvg-name="TV8" tvg-logo="https://i.ibb.co/Kr5SFY1/tv8.png" group-title="Turkish General",TV8
+https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8.m3u8
+#EXTINF:-1 tvg-id="TV8,5.HD.tr" tvg-name="TV8.5" tvg-logo="https://i.ibb.co/6PRYHdW/tv85.png" group-title="Turkish General",TV8.5
+https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8bucuk/tv8bucuk.m3u8
+#EXTINF:-1 tvg-id="AHaber.tr" tvg-name="A Haber" tvg-logo="https://i.ibb.co/Hhjcgm3/a-haber.png" group-title="Turkish News & Business",A Haber
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
+#EXTINF:-1 tvg-id="AHaber.tr" tvg-name="A Haber" tvg-logo="https://i.ibb.co/Hhjcgm3/a-haber.png" group-title="Turkish News & Business",A Haber (Source 2)
 https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/cnn-turk-tr.png" tvg-id="CNN.TÜRK.HD.tr" tvg-name="CNN Turk" group-title="TR - HABER",CNN Turk
-http://46.32.176.50/cnnturk/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/ntv-tr.png" tvg-id="NTV.HD.tr" tvg-name="NTV" group-title="TR - HABER",NTV
-https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/haberturk-tr.png" tvg-id="HABERTÜRK.tr" tvg-name="Haberturk" group-title="TR - HABER",Haberturk
-https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/haberturktv/haberturktv.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/tv100-tr.png" tvg-id="TV100.tr" tvg-name="TV100" group-title="TR - HABER",TV100
-https://ensonhaber-live.ercdn.net/tv100/tv100.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/haber-global-tr.png" tvg-id="HABER.GLOBAL.HD.tr" tvg-name="Haber Global" group-title="TR - HABER",Haber Global
-https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/bloomberg-ht-tr.png" tvg-id="BLOOMBERG.HT.HD.tr" tvg-name="Bloomberg HT" group-title="TR - HABER",Bloomberg HT
+#EXTINF:-1 tvg-id="" tvg-name="A Para" tvg-logo="" group-title="Turkish News & Business",A Para
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8
+#EXTINF:-1 tvg-id="BLOOMBERG.HT.HD.tr" tvg-name="Bloomberg HT" tvg-logo="https://i.ibb.co/PTNvZkD/bloomberg-ht.png" group-title="Turkish News & Business",Bloomberg HT
 https://ensonhaber-live.ercdn.net/bloomberght/bloomberght.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/24-tr.png" tvg-id="24.TV.tr" tvg-name="24" group-title="TR - HABER",24
-https://turkmedya-live.ercdn.net/tv24/tv24.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/ulke-tv-tr.png" tvg-id="ÜLKE.TV.HD.tr" tvg-name="Ulke TV" group-title="TR - HABER",Ulke TV
-https://livetv.radyotvonline.net/kanal7live/ulketv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/tgrt-haber-tr.png" tvg-id="TGRT.HABER.tr" tvg-name="TGRT Haber" group-title="TR - HABER",TGRT Haber
-https://canli.tgrthaber.com/tgrt.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/trt-haber-tr.png" tvg-id="TRT.HABER.HD.tr" tvg-name="TRT Haber" group-title="TR - HABER",TRT Haber
-https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/flash-tv-tr.png" tvg-id="FLASH.HABER.tr" tvg-name="Flash Haber" group-title="TR - HABER",Flash Haber
-https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/ekoturk-tr.png" tvg-id="EKOTÜRK.tr" tvg-name="Ekoturk" group-title="TR - HABER",Ekoturk
+#EXTINF:-1 tvg-id="EKOTÜRK.tr" tvg-name="Ekotürk" tvg-logo="https://i.ibb.co/F4csSTY/ekoturk.png" group-title="Turkish News & Business",Ekotürk
 https://cdn.ekoturk.net/hls/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/ulusal-tv-tr.png" tvg-id="ULUSAL.KANAL.tr" tvg-name="Ulusal TV" group-title="TR - HABER",Ulusal TV
-https://internettv.guventechnology.com/hls/ulusaltv/index.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/turk-haber-tr.png" tvg-id="TURKHABER.tr" tvg-name="TurkHaber" group-title="TR - HABER",TurkHaber
+#EXTINF:-1 tvg-id="FLASH.HABER.tr" tvg-name="Flash Haber" tvg-logo="https://i.ibb.co/8cP5NzX/flash-haber.png" group-title="Turkish News & Business",Flash Haber
+https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global" tvg-logo="https://i.ibb.co/4ZpZWkf/haber-global.png" group-title="Turkish News & Business",Haber Global
+https://tv.ensonhaber.com/haberglobal/haberglobal_720p.m3u8
+#EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global" tvg-logo="https://i.ibb.co/4ZpZWkf/haber-global.png" group-title="Turkish News & Business",Haber Global (Source 2)
+https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8
+#EXTINF:-1 tvg-id="HABERTÜRK.tr" tvg-name="Habertürk" tvg-logo="https://i.ibb.co/5GmcTH9/haberturk.png" group-title="Turkish News & Business",Habertürk
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/haberturktv/haberturktv.m3u8
+#EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV" tvg-logo="https://i.ibb.co/DYhmg6k/halk-tv.png" group-title="Turkish News & Business",Halk TV
+https://halktv.daioncdn.net/halktv/halktv_1080p.m3u8?app=c86957d3-74a7-44da-9ad2-dc358c769609
+#EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV" tvg-logo="https://i.ibb.co/DYhmg6k/halk-tv.png" group-title="Turkish News & Business",Halk TV (Source 2)
+https://halktv.daioncdn.net/halktv/halktv_360p.m3u8?sid=836oghq51cw9&app=c86957d3-74a7-44da-9ad2-dc358c769609&ce=3
+#EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV" tvg-logo="https://i.ibb.co/DYhmg6k/halk-tv.png" group-title="Turkish News & Business",Halk TV (Source 3)
+https://halktv-live.daioncdn.net/halktv/halktv.m3u8
+#EXTINF:-1 tvg-id="NTV.tr" tvg-name="NTV" tvg-logo="https://i.ibb.co/gRR1zpm/ntv.png" group-title="Turkish News & Business",NTV
+https://dogus.daioncdn.net/ntv/ntv_720p.m3u8
+#EXTINF:-1 tvg-id="NTV.tr" tvg-name="NTV" tvg-logo="https://i.ibb.co/gRR1zpm/ntv.png" group-title="Turkish News & Business",NTV (Source 2)
+https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
+#EXTINF:-1 tvg-id="" tvg-name="Sözcü TV" tvg-logo="" group-title="Turkish News & Business",Sözcü TV
+https://helga.iptv2022.com/szc_tv/index.m3u8
+#EXTINF:-1 tvg-id="TGRTHaber.tr" tvg-name="TGRT Haber" tvg-logo="https://i.ibb.co/K5frjVY/tgrt-haber.png" group-title="Turkish News & Business",TGRT Haber
+https://canli.tgrthaber.com/tgrt.m3u8
+#EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber" tvg-logo="https://i.ibb.co/NCvRHC3/trt-haber.png" group-title="Turkish News & Business",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master_720.m3u8
+#EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber" tvg-logo="https://i.ibb.co/NCvRHC3/trt-haber.png" group-title="Turkish News & Business",TRT Haber (Source 2)
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TV100.tr" tvg-name="TV100" tvg-logo="https://i.ibb.co/zZnBCWt/tv100.png" group-title="Turkish News & Business",TV100
+https://ensonhaber-live.ercdn.net/tv100/tv100.m3u8
+#EXTINF:-1 tvg-id="TurkHaberTV.tr" tvg-name="TürkHaber" tvg-logo="https://i.ibb.co/ySv65wg/turk-haber.png" group-title="Turkish News & Business",TürkHaber
 https://edge1.socialsmart.tv/turkhaber/bant1/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/dream-turk-tr.png" tvg-id="DREAM.TÜRK.tr" tvg-name="Dream Turk" group-title="TR - MUZIK",Dream Turk
+#EXTINF:-1 tvg-id="TurkHaberTV.tr" tvg-name="TürkHaber" tvg-logo="https://i.ibb.co/ySv65wg/turk-haber.png" group-title="Turkish News & Business",TürkHaber (Source 2)
+https://edge.taksimbilisim.com/turkhaber/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="ULUSAL.KANAL.tr" tvg-name="Ulusal TV" tvg-logo="https://i.ibb.co/vvZss13/ulusal-tv.png" group-title="Turkish News & Business",Ulusal TV
+https://internettv.guventechnology.com/hls/ulusaltv/index.m3u8
+#EXTINF:-1 tvg-id="ÜLKE.TV.HD.tr" tvg-name="Ülke TV" tvg-logo="https://i.ibb.co/zG9kTh6/ulke-tv.png" group-title="Turkish News & Business",Ülke TV
+https://livetv.radyotvonline.net/kanal7live/ulketv/playlist.m3u8
+#EXTINF:-1 tvg-id="DreamTurk.tr" tvg-name="Dream Türk" tvg-logo="https://i.ibb.co/fxRrKmB/dream-turk.png" group-title="Turkish Music",Dream Türk
 https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/trt-muzik-tr.png" tvg-id="TRT.MÜZİK.tr" tvg-name="TRT Muzik" group-title="TR - MUZIK",TRT Muzik
-https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/powerturk-tr.png" tvg-id="POWER.TURK.HD.tr" tvg-name="PowerTurk" group-title="TR - MUZIK",PowerTurk
-https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/turkey/power-tv-tr.png" tvg-id="POWER.TV.HD.tr" tvg-name="Power TV" group-title="TR - MUZIK",Power TV
-https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/tQSoQXW.png" group-title="TR - MUZIK",PowerTurk Slow
-https://listen.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/driabBO.png" group-title="TR - MUZIK",PowerTurk Akustik
-https://listen.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/0RzUswR.png" group-title="TR - MUZIK",Power Love
-https://listen.powerapp.com.tr/plove/love.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/QpPteBO.png" group-title="TR - MUZIK",Power Dance
+#EXTINF:-1 tvg-id="Kral.Pop.Radyo.tr" tvg-name="Kral Pop" tvg-logo="https://i.ibb.co/vk0bKz0/kral-pop.png" group-title="Turkish Music",Kral Pop
+http://dygvideo.dygdigital.com/live/hls/kralpop
+#EXTINF:-1 tvg-id="Number1TV.tr" tvg-name="NR1" tvg-logo="https://i.ibb.co/sybLTBG/nr1.png" group-title="Turkish Music",NR1
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e17cd6360b_1/playlist.m3u8
+#EXTINF:-1 tvg-id="Number1Ask.tr" tvg-name="NR1 ASK" tvg-logo="https://i.ibb.co/5cJ0KtQ/nr1-ask.png" group-title="Turkish Music",NR1 ASK
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f9cea15_1/playlist.m3u8
+#EXTINF:-1 tvg-id="Number1Damar.tr" tvg-name="NR1 DAMAR" tvg-logo="https://i.ibb.co/2yCF7ms/nr1-damar.png" group-title="Turkish Music",NR1 DAMAR
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e198784bdc_1/playlist.m3u8
+#EXTINF:-1 tvg-id="Number1Dance.tr" tvg-name="NR1 DANCE" tvg-logo="https://i.ibb.co/kXFSFTN/nr1-dance.png" group-title="Turkish Music",NR1 DANCE
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa8acf44_1/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="NR1 FASHION ONE" tvg-logo="https://i.ibb.co/HV0x9JZ/fashion-one.png" group-title="Turkish Music",NR1 FASHION ONE
+http://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2ee6997cb_1/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Power Dance" tvg-logo="https://i.ibb.co/5hwZ7xw/power-dance.png" group-title="Turkish Music",Power Dance
 https://listen.powerapp.com.tr/dance/dance.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-one-uk.png" tvg-id="BBC.One.Lon.HD.uk" tvg-name="BBC One London" group-title="UK - BBC",BBC One London
-https://vs-hls-push-uk.live.fastly.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_one_london/pc_hd_abr_v2.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-two-uk.png" tvg-id="BBC.Two.HD.uk" tvg-name="BBC Two" group-title="UK - BBC",BBC Two
-https://vs-hls-push-uk.live.fastly.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_two_hd/pc_hd_abr_v2.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-news-uk.png" tvg-id="BBC.NEWS.HD.uk" tvg-name="BBC News" group-title="UK - BBC",BBC News
-https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-news-24-7-us.png" tvg-id="plex.tv.CBS.News.24/7.plex" tvg-name="CBS News 24/7" group-title="US - NEWS",CBS News 24/7
-https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbc-news-now-us.png" tvg-id="plex.tv.NBC.News.NOW.plex" tvg-name="NBC News NOW" group-title="US - NEWS",NBC News NOW
-https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/live-now-fox-us.png" tvg-id="plex.tv.LiveNOW.from.FOX.plex" tvg-name="LiveNOW from FOX" group-title="US - NEWS",LiveNOW from FOX
-https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bloomberg-television-us.png" tvg-id="Bloomberg.Business.Television.us2" tvg-name="Bloomberg TV US" group-title="US - NEWS",Bloomberg TV US
-https://www.bloomberg.com/media-manifest/streams/us.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/0d/Mad_world.jpg" group-title="GR - MUZIK",MAD World
-https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/MadWorld.m3u8
-#EXTINF:-1 group-title="GR - MUZIK",Messinia TV
-https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/MessiniaTv.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/TZ1unwF.png" group-title="GR - MUZIK",Baraza Coffee Music
+#EXTINF:-1 tvg-id="" tvg-name="Power Love" tvg-logo="https://i.ibb.co/bJL1VnX/power-love.png" group-title="Turkish Music",Power Love
+https://listen.powerapp.com.tr/plove/love.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="POWER.TV.HD.tr" tvg-name="Power TV" tvg-logo="https://i.ibb.co/JrXDQJy/power-tv.png" group-title="Turkish Music",Power TV
+https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="PowerTurk Akustik" tvg-logo="https://i.ibb.co/XFY7dCW/powerturk-akustik.png" group-title="Turkish Music",PowerTurk Akustik
+https://listen.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="PowerTurk Slow" tvg-logo="https://i.ibb.co/R4pcKqK/powerturk-slow.png" group-title="Turkish Music",PowerTurk Slow
+https://listen.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="POWER.TURK.HD.tr" tvg-name="PowerTürk" tvg-logo="https://i.ibb.co/xXcBD2C/powerturk.png" group-title="Turkish Music",PowerTürk
+https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="PowerTürk Taptaze" tvg-logo="https://i.ibb.co/F5K5xs9/powerturk-taptaze.png" group-title="Turkish Music",PowerTürk Taptaze
+http://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik" tvg-logo="https://i.ibb.co/4gbPpzC/trt-muzik.png" group-title="Turkish Music",TRT Müzik
+https://tv-trtmuzik.medya.trt.com.tr/master_720.m3u8
+#EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik" tvg-logo="https://i.ibb.co/4gbPpzC/trt-muzik.png" group-title="Turkish Music",TRT Müzik (Source 2)
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Alpha" tvg-logo="" group-title="Greek",Alpha
+https://alphatvlive2.siliconweb.com/alphatvlive/live_abr/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Baraza Coffee Music" tvg-logo="https://i.imgur.com/NlN4lmc.png" group-title="Greek",Baraza Coffee Music
 https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/BarazaCoffeMusic.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/TZ1unwF.png" group-title="GR - MUZIK",Baraza Relaxing
+#EXTINF:-1 tvg-id="" tvg-name="Baraza Greek Hits" tvg-logo="" group-title="Greek",Baraza Greek Hits
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/BarazaGreekHits.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Baraza Laika" tvg-logo="" group-title="Greek",Baraza Laika
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/BarazaLaica.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Baraza Relaxing" tvg-logo="https://i.imgur.com/NlN4lmc.png" group-title="Greek",Baraza Relaxing
 https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/BarazaRelax.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Dance TV" tvg-logo="" group-title="Greek",Dance TV
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/DanceTv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Deejay TV" tvg-logo="" group-title="Greek",Deejay TV
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/DeejayTv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Ellinikos FM TV" tvg-logo="" group-title="Greek",Ellinikos FM TV
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/Ellinikos.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="ERT Cosmos" tvg-logo="" group-title="Greek",ERT Cosmos
+https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTCosmos/default/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="ERT News" tvg-logo="" group-title="Greek",ERT News
+https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8
+#EXTINF:-1 tvg-id="HellenicTV.uk@SD" tvg-name="Hellenic TV" tvg-logo="https://i.imgur.com/NE7ddhC.png" group-title="Greek",Hellenic TV
+https://l5.cloudskep.com/hellenictv/htv/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Kiss TV Greece" tvg-logo="" group-title="Greek",Kiss TV Greece
+https://livestream.siliconweb.com/live/kissfm/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Kiss TV Greece" tvg-logo="" group-title="Greek",Kiss TV Greece (Source 2)
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/KissTv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Klik TV Cyprus" tvg-logo="" group-title="Greek",Klik TV Cyprus
+http://cdn.onestreaming.com/klikfmcy/klikfmcyprus/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Klik TV Cyprus" tvg-logo="" group-title="Greek",Klik TV Cyprus (Source 2)
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/KlikFm.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="MAD World" tvg-logo="https://i.imgur.com/zoS5RWU.png" group-title="Greek",MAD World
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/MadWorld.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Messinia TV" tvg-logo="https://i.imgur.com/Y0jPdDL.png" group-title="Greek",Messinia TV
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/MessiniaTv.m3u8
+#EXTINF:-1 tvg-id="NRG91.gr" tvg-name="NRG 91 TV" tvg-logo="" group-title="Greek",NRG 91 TV
+http://tv.nrg91.gr:1935/onweb/live/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Panik TV" tvg-logo="" group-title="Greek",Panik TV
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/PanikTv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Play TV Greece" tvg-logo="" group-title="Greek",Play TV Greece
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/PlayTv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Real Music TV" tvg-logo="" group-title="Greek",Real Music TV
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/RealMusicTv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Red Music" tvg-logo="" group-title="Greek",Red Music
+https://raw.githubusercontent.com/jimgate07/grtv/refs/heads/master/Metadoseis/RedMusic.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Skai" tvg-logo="" group-title="Greek",Skai
+http://skai-live-back.siliconweb.com/media/cambria4/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Star Channel" tvg-logo="" group-title="Greek",Star Channel
+https://livestar.siliconweb.com/starvod/star_int/star_inthd.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Tilemousiki 2" tvg-logo="" group-title="Greek",Tilemousiki 2
+http://65.108.62.57:8080/live2/greekmusic.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="ARD Alpha" tvg-logo="" group-title="German",ARD Alpha
+https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="DasErste.de" tvg-name="Das Erste" tvg-logo="" group-title="German",Das Erste
+https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="DasErste.de" tvg-name="Das Erste" tvg-logo="" group-title="German",Das Erste (Source 2)
+https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="DELUXE MUSIC Germany" tvg-logo="" group-title="German",DELUXE MUSIC Germany
+https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8
+#EXTINF:-1 tvg-id="GB2300005ML" tvg-name="Al Jazeera English" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2300005ML_20251118T015422SQUARE.png" group-title="News (UK / US / International)",Al Jazeera English
+https://jmp2.uk/stvp-GB2300005ML
+#EXTINF:-1 tvg-id="GB2300005ML" tvg-name="Al Jazeera English" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2300005ML_20251118T015422SQUARE.png" group-title="News (UK / US / International)",Al Jazeera English (Source 2)
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-id="BloombergTV.us@Europe" tvg-name="Bloomberg TV Europe" tvg-logo="https://i.imgur.com/OuogLHx.png" group-title="News (UK / US / International)",Bloomberg TV Europe
+https://bloomberg.com/media-manifest/streams/eu.m3u8
+#EXTINF:-1 tvg-id="Bloomberg.Business.Television.us2" tvg-name="Bloomberg TV US" tvg-logo="http://dtil.tmsimg.com/assets/s14755_ll_h15_ab.png?w=360&h=270" group-title="News (UK / US / International)",Bloomberg TV US
+https://www.bloomberg.com/media-manifest/streams/us.m3u8
+#EXTINF:-1 tvg-id="61559552dd585f0007321eca" tvg-name="Bloomberg TV+" tvg-logo="https://images.pluto.tv/channels/61559552dd585f0007321eca/colorLogoPNG.png" group-title="News (UK / US / International)",Bloomberg TV+
+https://jmp2.uk/plu-61559552dd585f0007321eca.m3u8
+#EXTINF:-1 tvg-id="6231eb3865be650007f59595" tvg-name="CBS News 24/7" tvg-logo="https://images.pluto.tv/channels/6231eb3865be650007f59595/colorLogoPNG.png" group-title="News (UK / US / International)",CBS News 24/7
+https://jmp2.uk/plu-6231eb3865be650007f59595.m3u8
+#EXTINF:-1 tvg-id="6231eb3865be650007f59595" tvg-name="CBS News 24/7" tvg-logo="https://images.pluto.tv/channels/6231eb3865be650007f59595/colorLogoPNG.png" group-title="News (UK / US / International)",CBS News 24/7 (Source 2)
+https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
+#EXTINF:-1 tvg-id="GBBD3600001NO" tvg-name="CNBC" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD3600001NO_20260317T034210SQUARE.png" group-title="News (UK / US / International)",CNBC
+https://jmp2.uk/stvp-GBBD3600001NO
+#EXTINF:-1 tvg-id="GBBD3600001NO" tvg-name="CNBC UK" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD3600001NO_20260317T034210SQUARE.png" group-title="News (UK / US / International)",CNBC UK
+https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="GBBD8000016N" tvg-name="CNN" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD8000016N_20260714T040523SQUARE.png" group-title="News (UK / US / International)",CNN
+https://jmp2.uk/stvp-GBBD8000016N
+#EXTINF:-1 tvg-id="66dff9d46ad04d0008fda4de" tvg-name="CNN Headlines International" tvg-logo="https://images.pluto.tv/channels/66dff9d46ad04d0008fda4de/colorLogoPNG_1775159788463.png" group-title="News (UK / US / International)",CNN Headlines International
+https://jmp2.uk/plu-66dff9d46ad04d0008fda4de.m3u8
+#EXTINF:-1 tvg-id="Dunya.News.uk" tvg-name="Dunya News UK" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/80/35/skychb1038.png" group-title="News (UK / US / International)",Dunya News UK
+https://ukintl.dunyanews.tv/liveuk/ngrp:dunyalive_all/playlist.m3u8
+#EXTINF:-1 tvg-id="DW.de@English" tvg-name="DW English" tvg-logo="https://i.imgur.com/8MRNFb9.png" group-title="News (UK / US / International)",DW English
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
+#EXTINF:-1 tvg-id="DW.de@English" tvg-name="DW English" tvg-logo="https://i.imgur.com/8MRNFb9.png" group-title="News (UK / US / International)",DW English (Source 2)
+https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8
+#EXTINF:-1 tvg-id="5ca1da6c593a5d78f0e7edce" tvg-name="Euronews" tvg-logo="https://images.pluto.tv/channels/5ca1da6c593a5d78f0e7edce/colorLogoPNG.png" group-title="News (UK / US / International)",Euronews
+https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
+#EXTINF:-1 tvg-id="5ca1da6c593a5d78f0e7edce" tvg-name="Euronews" tvg-logo="https://images.pluto.tv/channels/5ca1da6c593a5d78f0e7edce/colorLogoPNG.png" group-title="News (UK / US / International)",Euronews (Source 2)
+https://jmp2.uk/plu-5ca1da6c593a5d78f0e7edce.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="France 24 English" tvg-logo="" group-title="News (UK / US / International)",France 24 English
+https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="GB News" tvg-logo="" group-title="News (UK / US / International)",GB News
+https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8
+#EXTINF:-1 tvg-id="plex.tv.LiveNOW.from.FOX.plex" tvg-name="LiveNOW from FOX" tvg-logo="https://metadata-static.plex.tv/7/gracenote/73a2431d70c73b2e741774ead5eaadd1.jpg" group-title="News (UK / US / International)",LiveNOW from FOX
+https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="plex.tv.NBC.News.NOW.plex" tvg-name="NBC News Now" tvg-logo="https://i.imgur.com/JZt2qh5.png" group-title="News (UK / US / International)",NBC News Now
+https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003
+#EXTINF:-1 tvg-id="plex.tv.NBC.News.NOW.plex" tvg-name="NBC News Now" tvg-logo="https://i.imgur.com/JZt2qh5.png" group-title="News (UK / US / International)",NBC News Now (Source 2)
+https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8
+#EXTINF:-1 tvg-id="GBBD4900001RG" tvg-name="Reuters TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD4900001RG_20250107T030741SQUARE.png" group-title="News (UK / US / International)",Reuters TV
+https://jmp2.uk/stvp-GBBD4900001RG
+#EXTINF:-1 tvg-id="GBBD4900001RG" tvg-name="Reuters TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD4900001RG_20250107T030741SQUARE.png" group-title="News (UK / US / International)",Reuters TV (Source 2)
+https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-id="GB2600017PX" tvg-name="100% Christmas - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2600017PX_20261006T143211SQUARE.png" group-title="UK & International Entertainment",100% Christmas - Rakuten TV
+https://jmp2.uk/stvp-GB2600017PX
+#EXTINF:-1 tvg-id="5ddf901280e3550009139c86" tvg-name="5 Exploring Britain" tvg-logo="https://images.pluto.tv/channels/5ddf901280e3550009139c86/colorLogoPNG.png" group-title="UK & International Entertainment",5 Exploring Britain
+https://jmp2.uk/plu-5ddf901280e3550009139c86.m3u8
+#EXTINF:-1 tvg-id="GB2600015OS" tvg-name="Action Movies - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2600015OS_20261102T070534SQUARE.png" group-title="UK & International Entertainment",Action Movies - Rakuten TV
+https://jmp2.uk/stvp-GB2600015OS
+#EXTINF:-1 tvg-id="GBBC900015D3" tvg-name="Adventure Earth" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBC900015D3_20250107T022812SQUARE.png" group-title="UK & International Entertainment",Adventure Earth
+https://jmp2.uk/stvp-GBBC900015D3
+#EXTINF:-1 tvg-id="GB3200006AZ" tvg-name="Autentic Travel" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB3200006AZ_20251111T012215SQUARE.png" group-title="UK & International Entertainment",Autentic Travel
+https://jmp2.uk/stvp-GB3200006AZ
+#EXTINF:-1 tvg-id="611f85396abc84000738417b" tvg-name="Beyond Belief: Fact or Fiction" tvg-logo="https://images.pluto.tv/channels/611f85396abc84000738417b/colorLogoPNG.png" group-title="UK & International Entertainment",Beyond Belief: Fact or Fiction
+https://jmp2.uk/plu-611f85396abc84000738417b.m3u8
+#EXTINF:-1 tvg-id="GB32000024G" tvg-name="British Screen Classics" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB32000024G_20261110T043918SQUARE.png" group-title="UK & International Entertainment",British Screen Classics
+https://jmp2.uk/stvp-GB32000024G
+#EXTINF:-1 tvg-id="GB2600020OP" tvg-name="Comedy Movies - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2600020OP_20260707T052017SQUARE.png" group-title="UK & International Entertainment",Comedy Movies - Rakuten TV
+https://jmp2.uk/stvp-GB2600020OP
+#EXTINF:-1 tvg-id="69c6a93486431735d974bc2a" tvg-name="Deal Masters" tvg-logo="https://images.pluto.tv/channels/69c6a93486431735d974bc2a/colorLogoPNG_1778165757861.png" group-title="UK & International Entertainment",Deal Masters
+https://jmp2.uk/plu-69c6a93486431735d974bc2a.m3u8
+#EXTINF:-1 tvg-id="GB2600012R3" tvg-name="Drama Movies - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GB2600012R3_20260707T052032SQUARE.png" group-title="UK & International Entertainment",Drama Movies - Rakuten TV
+https://jmp2.uk/stvp-GB2600012R3
+#EXTINF:-1 tvg-id="GREATmovies.uk@UK" tvg-name="GREAT! movies" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb3709.png" group-title="UK & International Entertainment",GREAT! movies
+https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8
+#EXTINF:-1 tvg-id="GustoTV.ca@SD" tvg-name="Gusto TV" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Gusto_TV.png" group-title="UK & International Entertainment",Gusto TV
+https://e75fc053c0d2406fb74cdd71d77e1a7f.mediatailor.us-east-1.amazonaws.com/v1/master/f4e8c53a8367a5b58e20ce054ea3ce25a3e904d3/RakutenTV-eu_GustoTV/playlist.m3u8
+#EXTINF:-1 tvg-id="HGTV.nz@SD" tvg-name="HGTV (New Zealand)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/HGTV_US_Logo_2015.svg/960px-HGTV_US_Logo_2015.svg.png" group-title="UK & International Entertainment",HGTV (New Zealand)
+https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8
+#EXTINF:-1 tvg-id="Homeful.ca@US" tvg-name="Homeful US" tvg-logo="https://www.homefultv.com/wp-content/uploads/2023/03/Homeful_Logo_MintWhite.png" group-title="UK & International Entertainment",Homeful US
+https://amg00090-blueantcanada-amg00090c4-samsung-au-819.playouts.now.amagi.tv/playlist/amg00090-blueantfast-homefulworldwide-samsungau/playlist.m3u8
+#EXTINF:-1 tvg-id="HorseCountryTV.uk@SD" tvg-name="Horse & Country TV" tvg-logo="https://i.imgur.com/1x6zYZr.png" group-title="UK & International Entertainment",Horse & Country TV
+https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8
+#EXTINF:-1 tvg-id="6852811933a52de120f8b89d" tvg-name="Mayday Air Disaster" tvg-logo="https://images.pluto.tv/channels/6852811933a52de120f8b89d/colorLogoPNG_1762230046872.png" group-title="UK & International Entertainment",Mayday Air Disaster
+https://jmp2.uk/plu-6852811933a52de120f8b89d.m3u8
+#EXTINF:-1 tvg-id="NBCComedyVault.us@SD" tvg-name="NBC Comedy Vault" tvg-logo="https://i.imgur.com/nydZWwg.png" group-title="UK & International Entertainment",NBC Comedy Vault
+https://xumo-xumoent-vc-105-z0vpm.fast.nbcuni.com/live/master.m3u8
+#EXTINF:-1 tvg-id="PBSAntiquesRoadshow.us@SD" tvg-name="PBS Antiques Roadshow" tvg-logo="https://i.imgur.com/U9CYaok.png" group-title="UK & International Entertainment",PBS Antiques Roadshow
+https://amg00953-pbsusa-antiroadshow-xumo-x6ud5.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="Tastemade.us@UK" tvg-name="Tastemade UK" tvg-logo="https://i.imgur.com/xP7Ehn8.png" group-title="UK & International Entertainment",Tastemade UK
+https://tastemade-tdint-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="6490254fd2c47c00083a5743" tvg-name="That's 80s" tvg-logo="https://images.pluto.tv/channels/6490254fd2c47c00083a5743/colorLogoPNG_1771233599160.png" group-title="UK & International Entertainment",That's 80s
+https://jmp2.uk/plu-6490254fd2c47c00083a5743.m3u8
+#EXTINF:-1 tvg-id="660c209e19ca71000846cf38" tvg-name="That's 90s00s" tvg-logo="https://images.pluto.tv/channels/660c209e19ca71000846cf38/colorLogoPNG_1771233902958.png" group-title="UK & International Entertainment",That's 90s00s
+https://jmp2.uk/plu-660c209e19ca71000846cf38.m3u8
+#EXTINF:-1 tvg-id="64c37e710e086a0009e824ab" tvg-name="That's Christmas" tvg-logo="https://images.pluto.tv/channels/64c37e710e086a0009e824ab/colorLogoPNG_1793547746725.png" group-title="UK & International Entertainment",That's Christmas
+https://jmp2.uk/plu-64c37e710e086a0009e824ab.m3u8
+#EXTINF:-1 tvg-id="TheDesignNetwork.us@SD" tvg-name="The Design Network" tvg-logo="https://i.imgur.com/J5YJ3r3.png" group-title="UK & International Entertainment",The Design Network
+https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="TheGrahamNortonShow.uk@SD" tvg-name="The Graham Norton Show" tvg-logo="https://image.tmdb.org/t/p/w500/xZkWYamzlT6nFu9MI2Rr6NkjedX.png" group-title="UK & International Entertainment",The Graham Norton Show
+https://amg00654-itv-amg00654c35-rakuten-gb-7598.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="accuweather.us" tvg-name="USA AccuWeather" tvg-logo="http://149.18.16.10:80/images/71a6d51dfa6ed2b5d4231fdd8c21e1b0.png" group-title="USA Entertainment",USA AccuWeather
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175785.ts
+#EXTINF:-1 tvg-id="accuweather.us" tvg-name="USA AccuWeather" tvg-logo="http://149.18.16.10:80/images/71a6d51dfa6ed2b5d4231fdd8c21e1b0.png" group-title="USA Entertainment",USA AccuWeather (Source 2)
+http://kenoatv.stream:80/BULENMZWXZ/bfc82ae8/175785.ts
+#EXTINF:-1 tvg-id="accuweather.us" tvg-name="USA AccuWeather" tvg-logo="http://149.18.16.10:80/images/71a6d51dfa6ed2b5d4231fdd8c21e1b0.png" group-title="USA Entertainment",USA AccuWeather (Source 3)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175785.ts
+#EXTINF:-1 tvg-id="amc.us" tvg-name="USA AMC" tvg-logo="http://23.227.147.172:80/images/970fd4a37554c8e2229b0e660999c7dc.png" group-title="USA Entertainment",USA AMC
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175787.ts
+#EXTINF:-1 tvg-id="amc.us" tvg-name="USA AMC" tvg-logo="http://23.227.147.172:80/images/970fd4a37554c8e2229b0e660999c7dc.png" group-title="USA Entertainment",USA AMC (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175787.ts
+#EXTINF:-1 tvg-id="amc.us" tvg-name="USA AMC East" tvg-logo="http://149.18.16.10:80/images/970fd4a37554c8e2229b0e660999c7dc.png" group-title="USA Entertainment",USA AMC East
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175788.ts
+#EXTINF:-1 tvg-id="amc.us" tvg-name="USA AMC East" tvg-logo="http://149.18.16.10:80/images/970fd4a37554c8e2229b0e660999c7dc.png" group-title="USA Entertainment",USA AMC East (Source 2)
+http://kenoatv.stream:80/BULENMZWXZ/bfc82ae8/175788.ts
+#EXTINF:-1 tvg-id="amc.us" tvg-name="USA AMC East" tvg-logo="http://149.18.16.10:80/images/970fd4a37554c8e2229b0e660999c7dc.png" group-title="USA Entertainment",USA AMC East (Source 3)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175788.ts
+#EXTINF:-1 tvg-id="americanheroeschannel.us" tvg-name="USA American Heroes" tvg-logo="http://23.227.147.172:80/images/ae947b80c743140e312a9990d2e542aa.png" group-title="USA Entertainment",USA American Heroes
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175790.ts
+#EXTINF:-1 tvg-id="americanheroeschannel.us" tvg-name="USA American Heroes" tvg-logo="http://23.227.147.172:80/images/ae947b80c743140e312a9990d2e542aa.png" group-title="USA Entertainment",USA American Heroes (Source 2)
+http://kenoatv.stream:80/BULENMZWXZ/bfc82ae8/175790.ts
+#EXTINF:-1 tvg-id="americanheroeschannel.us" tvg-name="USA American Heroes" tvg-logo="http://23.227.147.172:80/images/ae947b80c743140e312a9990d2e542aa.png" group-title="USA Entertainment",USA American Heroes (Source 3)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175790.ts
+#EXTINF:-1 tvg-id="animalplanet.us" tvg-name="USA Animal Planet East" tvg-logo="http://149.18.16.10:80/images/e59d288f9bc82a1143dcf385457b5ac0.png" group-title="USA Entertainment",USA Animal Planet East
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175791.ts
+#EXTINF:-1 tvg-id="animalplanet.us" tvg-name="USA Animal Planet East" tvg-logo="http://149.18.16.10:80/images/e59d288f9bc82a1143dcf385457b5ac0.png" group-title="USA Entertainment",USA Animal Planet East (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175791.ts
+#EXTINF:-1 tvg-id="bet.us" tvg-name="USA BET East" tvg-logo="http://23.227.147.172:80/images/1568cc4b2a712feca7b806e5832cfbd2.png" group-title="USA Entertainment",USA BET East
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175801.ts
+#EXTINF:-1 tvg-id="bet.us" tvg-name="USA BET East" tvg-logo="http://23.227.147.172:80/images/1568cc4b2a712feca7b806e5832cfbd2.png" group-title="USA Entertainment",USA BET East (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175801.ts
+#EXTINF:-1 tvg-id="betwest.us" tvg-name="USA BET West" tvg-logo="http://149.18.16.10:80/images/1568cc4b2a712feca7b806e5832cfbd2.png" group-title="USA Entertainment",USA BET West
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175803.ts
+#EXTINF:-1 tvg-id="betwest.us" tvg-name="USA BET West" tvg-logo="http://149.18.16.10:80/images/1568cc4b2a712feca7b806e5832cfbd2.png" group-title="USA Entertainment",USA BET West (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175803.ts
+#EXTINF:-1 tvg-id="bravowest.us" tvg-name="USA Bravo West" tvg-logo="http://23.227.147.172:80/images/197c82a638b849311f4856aa54bfc104.png" group-title="USA Entertainment",USA Bravo West
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175809.ts
+#EXTINF:-1 tvg-id="bravowest.us" tvg-name="USA Bravo West" tvg-logo="http://23.227.147.172:80/images/197c82a638b849311f4856aa54bfc104.png" group-title="USA Entertainment",USA Bravo West (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175809.ts
+#EXTINF:-1 tvg-id="comet.us" tvg-name="USA Comet" tvg-logo="http://23.227.147.172:80/images/35b2172b821f14ebea97817d8fde3266.png" group-title="USA Entertainment",USA Comet
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175814.ts
+#EXTINF:-1 tvg-id="comet.us" tvg-name="USA Comet" tvg-logo="http://23.227.147.172:80/images/35b2172b821f14ebea97817d8fde3266.png" group-title="USA Entertainment",USA Comet (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175814.ts
+#EXTINF:-1 tvg-id="cozinetwork.us" tvg-name="USA Cozi TV" tvg-logo="http://149.18.16.10:80/images/74f94ef8a3e2ba60e362f952ed1df2fb.png" group-title="USA Entertainment",USA Cozi TV
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175820.ts
+#EXTINF:-1 tvg-id="cozinetwork.us" tvg-name="USA Cozi TV" tvg-logo="http://149.18.16.10:80/images/74f94ef8a3e2ba60e362f952ed1df2fb.png" group-title="USA Entertainment",USA Cozi TV (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175820.ts
+#EXTINF:-1 tvg-id="crimeinvestigation.us" tvg-name="USA Crime & Investigation Network" tvg-logo="http://23.227.147.172:80/images/46c3fa2d6403c299681a322b6ee9826b.png" group-title="USA Entertainment",USA Crime & Investigation Network
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175822.ts
+#EXTINF:-1 tvg-id="crimeinvestigation.us" tvg-name="USA Crime & Investigation Network" tvg-logo="http://23.227.147.172:80/images/46c3fa2d6403c299681a322b6ee9826b.png" group-title="USA Entertainment",USA Crime & Investigation Network (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175822.ts
+#EXTINF:-1 tvg-id="destinationamerica.us" tvg-name="USA Destination America" tvg-logo="http://23.227.147.172:80/images/76b4402441f1cc1c18b75267358b550a.png" group-title="USA Entertainment",USA Destination America
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175825.ts
+#EXTINF:-1 tvg-id="destinationamerica.us" tvg-name="USA Destination America" tvg-logo="http://23.227.147.172:80/images/76b4402441f1cc1c18b75267358b550a.png" group-title="USA Entertainment",USA Destination America (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175825.ts
+#EXTINF:-1 tvg-id="discoveryscience.us" tvg-name="USA Discovery Science" tvg-logo="http://23.227.147.172:80/images/5ff47dc9f1333a1a410fe4789d945c9e.png" group-title="USA Entertainment",USA Discovery Science
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175833.ts
+#EXTINF:-1 tvg-id="discoveryscience.us" tvg-name="USA Discovery Science" tvg-logo="http://23.227.147.172:80/images/5ff47dc9f1333a1a410fe4789d945c9e.png" group-title="USA Entertainment",USA Discovery Science (Source 2)
+http://kenoatv.stream:80/BULENMZWXZ/bfc82ae8/175833.ts
+#EXTINF:-1 tvg-id="discoveryscience.us" tvg-name="USA Discovery Science" tvg-logo="http://23.227.147.172:80/images/5ff47dc9f1333a1a410fe4789d945c9e.png" group-title="USA Entertainment",USA Discovery Science (Source 3)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175833.ts
+#EXTINF:-1 tvg-id="EP" tvg-name="USA E! Entertainment West" tvg-logo="http://149.18.16.10:80/images/b111f164fc1deda6b49a8d9a905e52d8.png" group-title="USA Entertainment",USA E! Entertainment West
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175844.ts
+#EXTINF:-1 tvg-id="EP" tvg-name="USA E! Entertainment West" tvg-logo="http://149.18.16.10:80/images/b111f164fc1deda6b49a8d9a905e52d8.png" group-title="USA Entertainment",USA E! Entertainment West (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175844.ts
+#EXTINF:-1 tvg-id="ewtn.us" tvg-name="USA EWTN" tvg-logo="http://149.18.16.10:80/images/289f986ec3e1fd33aa91beca60c7ec76.png" group-title="USA Entertainment",USA EWTN
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175846.ts
+#EXTINF:-1 tvg-id="ewtn.us" tvg-name="USA EWTN" tvg-logo="http://149.18.16.10:80/images/289f986ec3e1fd33aa91beca60c7ec76.png" group-title="USA Entertainment",USA EWTN (Source 2)
+http://kenoatv.stream:80/BULENMZWXZ/bfc82ae8/175846.ts
+#EXTINF:-1 tvg-id="ewtn.us" tvg-name="USA EWTN" tvg-logo="http://149.18.16.10:80/images/289f986ec3e1fd33aa91beca60c7ec76.png" group-title="USA Entertainment",USA EWTN (Source 3)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175846.ts
+#EXTINF:-1 tvg-id="FOODP" tvg-name="USA Food Network West" tvg-logo="http://23.227.147.172:80/images/f0fa75f0d2d7c072d7bf2e834a3c6cf3.png" group-title="USA Entertainment",USA Food Network West
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175851.ts
+#EXTINF:-1 tvg-id="FOODP" tvg-name="USA Food Network West" tvg-logo="http://23.227.147.172:80/images/f0fa75f0d2d7c072d7bf2e834a3c6cf3.png" group-title="USA Entertainment",USA Food Network West (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175851.ts
+#EXTINF:-1 tvg-id="foodnetwork.us" tvg-name="USA Food Network" tvg-logo="http://23.227.147.172:80/images/f0fa75f0d2d7c072d7bf2e834a3c6cf3.png" group-title="USA Entertainment",USA Food Network
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175847.ts
+#EXTINF:-1 tvg-id="foodnetwork.us" tvg-name="USA Food Network" tvg-logo="http://23.227.147.172:80/images/f0fa75f0d2d7c072d7bf2e834a3c6cf3.png" group-title="USA Entertainment",USA Food Network (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175847.ts
+#EXTINF:-1 tvg-id="freeform.us" tvg-name="USA Freeform East" tvg-logo="http://149.18.16.10:80/images/a63e06208ab5cb65131353aa7fde20ed.png" group-title="USA Entertainment",USA Freeform East
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175853.ts
+#EXTINF:-1 tvg-id="freeform.us" tvg-name="USA Freeform East" tvg-logo="http://149.18.16.10:80/images/a63e06208ab5cb65131353aa7fde20ed.png" group-title="USA Entertainment",USA Freeform East (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175853.ts
+#EXTINF:-1 tvg-id="fusetv.us" tvg-name="USA Fuse TV" tvg-logo="http://23.227.147.172:80/images/a3cf68cde4ce9930116bba5496717257.png" group-title="USA Entertainment",USA Fuse TV
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175856.ts
+#EXTINF:-1 tvg-id="fusetv.us" tvg-name="USA Fuse TV" tvg-logo="http://23.227.147.172:80/images/a3cf68cde4ce9930116bba5496717257.png" group-title="USA Entertainment",USA Fuse TV (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175856.ts
+#EXTINF:-1 tvg-id="magnolianetwork.us" tvg-name="USA Magnolia" tvg-logo="http://23.227.147.172:80/images/91ddb86ba558665539a49fa4bf1e952c.png" group-title="USA Entertainment",USA Magnolia
+http://ky-tv.cc:80/BULENMZWXZ/bfc82ae8/175839.ts
+#EXTINF:-1 tvg-id="magnolianetwork.us" tvg-name="USA Magnolia" tvg-logo="http://23.227.147.172:80/images/91ddb86ba558665539a49fa4bf1e952c.png" group-title="USA Entertainment",USA Magnolia (Source 2)
+http://ky-iptv.com:80/BULENMZWXZ/bfc82ae8/175839.ts
