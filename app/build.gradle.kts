@@ -11,8 +11,8 @@ android {
         applicationId = "com.zaptv.app"
         minSdk = 23
         targetSdk = 34
-        versionCode = 11
-        versionName = "1.4.3"
+        versionCode = 12
+        versionName = "1.4.1"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }

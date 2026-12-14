@@ -126,30 +126,17 @@ class PlayerController(
             .setDataSourceFactory(DefaultDataSource.Factory(ctx, http))
         // Light: neighbours' playlists are fetched and parsed. Full: their first seconds of video too.
         // Full mode downloads the first seconds only for the two closest neighbours; the outer two stay light.
-        val p: ExoPlayer
-        if (prefs.preload > 0) {
-            val target = TargetPreloadStatusControl<Int, DefaultPreloadManager.PreloadStatus> { rank ->
-                if (prefs.preload >= 2 && kotlin.math.abs(rank - neighbourIndex) <= 1)
-                    DefaultPreloadManager.PreloadStatus.specifiedRangeLoaded(FULL_PRELOAD_MS)
-                else DefaultPreloadManager.PreloadStatus.PRELOAD_STATUS_SOURCE_PREPARED
-            }
-            val pmBuilder = DefaultPreloadManager.Builder(ctx, target)
-                .setMediaSourceFactory(sources)
-                .setRenderersFactory(renderers)
-                .setLoadControl(load)
-            p = pmBuilder.buildExoPlayer(ExoPlayer.Builder(ctx))
-            preloadManager = pmBuilder.build()
-        } else {
-            // Preload Off: a plain player with NO preload manager at all, so there are
-            // no cached sources that can be replayed. The preload manager was keeping old
-            // live segments and looping them even when "Off" was selected.
-            p = ExoPlayer.Builder(ctx)
-                .setRenderersFactory(renderers)
-                .setMediaSourceFactory(sources)
-                .setLoadControl(load)
-                .build()
-            preloadManager = null
+        val target = TargetPreloadStatusControl<Int, DefaultPreloadManager.PreloadStatus> { rank ->
+            if (prefs.preload >= 2 && kotlin.math.abs(rank - neighbourIndex) <= 1)
+                DefaultPreloadManager.PreloadStatus.specifiedRangeLoaded(FULL_PRELOAD_MS)
+            else DefaultPreloadManager.PreloadStatus.PRELOAD_STATUS_SOURCE_PREPARED
         }
+        val pmBuilder = DefaultPreloadManager.Builder(ctx, target)
+            .setMediaSourceFactory(sources)
+            .setRenderersFactory(renderers)
+            .setLoadControl(load)
+        val p = pmBuilder.buildExoPlayer(ExoPlayer.Builder(ctx))
+        preloadManager = pmBuilder.build()
         val b = p.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !prefs.subtitles)
         if (prefs.audioLang.isNotEmpty()) b.setPreferredAudioLanguage(prefs.audioLang)
@@ -209,7 +196,6 @@ class PlayerController(
         lastMove = System.currentTimeMillis()
         bufferingSince = 0L
         url = u
-        notifyRelay(u)
         subs.text = ""
         val p = ensure()
         val item = itemFor(u)
@@ -231,24 +217,6 @@ class PlayerController(
         handler.postDelayed(startCheck, START_TIMEOUT_MS)
         handler.removeCallbacks(watchdog)
         handler.postDelayed(watchdog, 2000)
-    }
-
-    /**
-     * Tell the ZapTV relay which channel we just tuned to. The relay uses this to warm the
-     * neighbours in our zap direction and to keep favourite (hot) channels ready. Fire-and-forget
-     * on a background thread; does nothing for non-relay URLs (no "/live/<id>/" in them).
-     */
-    private fun notifyRelay(u: String) {
-        val id = Regex("/live/([^/]+)/").find(u)?.groupValues?.get(1) ?: return
-        val base = u.substringBefore("/live/")
-        val tok = Regex("[?&]t=([^&]+)").find(u)?.groupValues?.get(1) ?: ""
-        Thread {
-            try {
-                val c = Http.open("$base/notify?ch=$id&t=$tok", timeoutMs = 4000)
-                c.inputStream.use { it.readBytes() }
-                c.disconnect()
-            } catch (_: Exception) { /* best-effort: playback never depends on this */ }
-        }.start()
     }
 
     private fun itemFor(u: String): MediaItem {
