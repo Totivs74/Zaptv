@@ -196,6 +196,7 @@ class PlayerController(
         lastMove = System.currentTimeMillis()
         bufferingSince = 0L
         url = u
+        notifyRelay(u)
         subs.text = ""
         val p = ensure()
         val item = itemFor(u)
@@ -217,6 +218,24 @@ class PlayerController(
         handler.postDelayed(startCheck, START_TIMEOUT_MS)
         handler.removeCallbacks(watchdog)
         handler.postDelayed(watchdog, 2000)
+    }
+
+    /**
+     * Tell the ZapTV relay which channel we just tuned to. The relay uses this to warm the
+     * neighbours in our zap direction and to keep favourite (hot) channels ready. Fire-and-forget
+     * on a background thread; does nothing for non-relay URLs (no "/live/<id>/" in them).
+     */
+    private fun notifyRelay(u: String) {
+        val id = Regex("/live/([^/]+)/").find(u)?.groupValues?.get(1) ?: return
+        val base = u.substringBefore("/live/")
+        val tok = Regex("[?&]t=([^&]+)").find(u)?.groupValues?.get(1) ?: ""
+        Thread {
+            try {
+                val c = Http.open("$base/notify?ch=$id&t=$tok", timeoutMs = 4000)
+                c.inputStream.use { it.readBytes() }
+                c.disconnect()
+            } catch (_: Exception) { /* best-effort: playback never depends on this */ }
+        }.start()
     }
 
     private fun itemFor(u: String): MediaItem {
