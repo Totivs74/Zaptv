@@ -6,6 +6,7 @@ data class Channel(
     val name: String,
     val url: String,
     val group: String = "",
+    val logo: String = "",
     val number: Int = 0
 )
 

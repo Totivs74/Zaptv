@@ -20,4 +20,26 @@ class Prefs(ctx: Context) {
     var lastChannelId: String
         get() = sp.getString("last", "") ?: ""
         set(v) = sp.edit().putString("last", v).apply()
+
+    /** Picture size: 0 = Fit, 1 = Fill, 2 = Zoom. */
+    var resizeMode: Int
+        get() = sp.getInt("resize", 0)
+        set(v) = sp.edit().putInt("resize", v).apply()
+
+    // Favourites and hidden channels, stored per device as sets of channel ids.
+    private fun idSet(key: String): MutableSet<String> =
+        HashSet(sp.getStringSet(key, emptySet()) ?: emptySet())
+
+    fun isFav(id: String) = idSet("favs").contains(id)
+    fun toggleFav(id: String) {
+        val s = idSet("favs"); if (!s.remove(id)) s.add(id)
+        sp.edit().putStringSet("favs", s).apply()
+    }
+
+    fun isHidden(id: String) = idSet("hidden").contains(id)
+    fun toggleHidden(id: String) {
+        val s = idSet("hidden"); if (!s.remove(id)) s.add(id)
+        sp.edit().putStringSet("hidden", s).apply()
+    }
+    fun hiddenIds(): Set<String> = idSet("hidden")
 }

@@ -48,6 +48,17 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
 
     fun updateConfig(c: RelayConfig) { cfg = c }
 
+    /** Picture size: 0 = Fit, 1 = Fill, 2 = Zoom. */
+    fun setResize(mode: Int) {
+        view.resizeMode = when (mode) {
+            1 -> androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FILL
+            2 -> androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            else -> androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT
+        }
+    }
+
+    fun currentChannel(): Channel? = current
+
     fun init() {
         if (player != null) return
         // Media-side user agent carries "Android" so the relay serves the full
@@ -102,7 +113,12 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
                 newPos: Player.PositionInfo,
                 reason: Int
             ) {
-                if (reason != Player.DISCONTINUITY_REASON_SEEK) {
+                // A channel change removes the old item and reports its last position
+                // as "old" — that is NOT a loop. Only an unexpected INTERNAL backwards
+                // jump inside the same stream counts as a real loop.
+                if (reason == Player.DISCONTINUITY_REASON_INTERNAL &&
+                    oldPos.mediaItemIndex == newPos.mediaItemIndex
+                ) {
                     val back = oldPos.positionMs - newPos.positionMs
                     if (back > 3000) {
                         Telemetry.event("loop", current?.id, mapOf("back_ms" to back, "reason" to reason))

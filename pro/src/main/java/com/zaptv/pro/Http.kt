@@ -1,5 +1,6 @@
 package com.zaptv.pro
 
+import java.io.File
 import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
@@ -42,6 +43,28 @@ object Http {
             }
             c.responseCode in 200..299
         } catch (e: Exception) {
+            false
+        } finally {
+            try { c?.disconnect() } catch (_: Exception) {}
+        }
+    }
+
+    /** Download a URL to a file (used for channel logos). Returns true on success. */
+    fun download(url: String, out: File, timeoutMs: Int = 10000): Boolean {
+        var c: HttpURLConnection? = null
+        return try {
+            c = (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = timeoutMs
+                readTimeout = timeoutMs
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", UA)
+            }
+            if (c.responseCode !in 200..299) return false
+            c.inputStream.use { input -> out.outputStream.use { input.copyTo(it) } }
+            out.length() > 0
+        } catch (e: Exception) {
+            try { if (out.exists()) out.delete() } catch (_: Exception) {}
             false
         } finally {
             try { c?.disconnect() } catch (_: Exception) {}

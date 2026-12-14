@@ -1,0 +1,165 @@
+package com.zaptv.pro
+
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import android.widget.FrameLayout
+import android.widget.GridView
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+
+/** Big-logo channel grid over the playing video, with group tabs. Navy theme. */
+class Grid(private val act: MainActivity) : FrameLayout(act) {
+
+    private val tabRow = act.hbox()
+    private val gridView = GridView(act)
+    private val adapter = TileAdapter()
+    private val clock = act.label("", 15f, Col.MUTED)
+
+    private var tabs: List<String> = listOf(ALL)
+    private var tab: String = ALL
+    private var shown: List<Channel> = emptyList()
+
+    private val clockTick = object : Runnable {
+        override fun run() { clock.text = nowClock(); postDelayed(this, 20_000) }
+    }
+
+    init {
+        setBackgroundColor(Col.DIM)
+        isClickable = true
+        val root = act.vbox()
+        root.setPadding(dp(28), dp(22), dp(28), dp(16))
+        addView(root, LayoutParams(MATCH, MATCH))
+
+        val top = act.hbox()
+        val tabScroll = HorizontalScrollView(act).apply { isHorizontalScrollBarEnabled = false }
+        tabScroll.addView(tabRow)
+        top.addView(tabScroll, lp(0, WRAP, 1f))
+        val settings = pill("Settings") { act.openSettings() }
+        top.addView(settings, lp(WRAP, WRAP).apply { leftMargin = dp(10) })
+        top.addView(clock, lp(WRAP, WRAP).apply { leftMargin = dp(16) })
+        root.addView(top, lp(MATCH, WRAP).apply { bottomMargin = dp(16) })
+
+        gridView.numColumns = 5
+        gridView.horizontalSpacing = dp(12)
+        gridView.verticalSpacing = dp(12)
+        gridView.isFocusable = true
+        gridView.setSelector(android.R.color.transparent)
+        gridView.adapter = adapter
+        gridView.setOnItemClickListener { _, _, pos, _ ->
+            shown.getOrNull(pos)?.let { act.playChannel(it); act.closeGrid() }
+        }
+        root.addView(gridView, lp(MATCH, MATCH))
+
+        visibility = View.GONE
+    }
+
+    private fun pill(text: String, onClick: () -> Unit): TextView {
+        val t = act.label(text, 14f, Col.MUTED)
+        t.setPadding(dp(16), dp(8), dp(16), dp(8))
+        t.isFocusable = true
+        t.background = pillBg(act)
+        t.setTextColor(pillText())
+        t.setOnClickListener { onClick() }
+        return t
+    }
+
+    fun open() {
+        rebuildTabs()
+        applyTab()
+        visibility = View.VISIBLE
+        clockTick.run()
+        gridView.requestFocus()
+        val cur = act.currentChannel()
+        val i = shown.indexOfFirst { it.id == cur?.id }
+        gridView.setSelection(if (i >= 0) i else 0)
+    }
+
+    fun close() {
+        removeCallbacks(clockTick)
+        visibility = View.GONE
+    }
+
+    private fun rebuildTabs() {
+        val groups = act.allChannels().map { it.group }.filter { it.isNotBlank() }.distinct()
+        tabs = listOf(ALL, FAV) + groups
+        if (tab !in tabs) tab = ALL
+        tabRow.removeAllViews()
+        for (name in tabs) {
+            val p = pill(if (name == FAV) "★ Favourites" else name) { tab = name; applyTab(); gridView.requestFocus() }
+            p.isActivated = (name == tab)
+            tabRow.addView(p, lp(WRAP, WRAP).apply { rightMargin = dp(8) })
+        }
+    }
+
+    private fun applyTab() {
+        val all = act.allChannels()
+        shown = when (tab) {
+            ALL -> all
+            FAV -> all.filter { act.prefs.isFav(it.id) }
+            else -> all.filter { it.group == tab }
+        }
+        adapter.notifyDataSetChanged()
+    }
+
+    private inner class TileAdapter : BaseAdapter() {
+        override fun getCount() = shown.size
+        override fun getItem(position: Int) = shown[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+            val holder: Tile = (convertView as? LinearLayout)?.tag as? Tile ?: makeTile()
+            val ch = shown[position]
+            holder.name.text = ch.name
+            holder.fallback.text = ch.name
+            holder.star.visibility = if (act.prefs.isFav(ch.id)) View.VISIBLE else View.GONE
+            Logos.load(ch.logo, holder.logo, holder.fallback)
+            return holder.root
+        }
+
+        private fun makeTile(): Tile {
+            val col = act.vbox()
+            col.background = focusBg(act, Col.SURF, 12)
+            col.setPadding(dp(8), dp(8), dp(8), dp(8))
+
+            val logoBox = FrameLayout(act)
+            logoBox.background = rounded(Col.SURF2, dp(10).toFloat())
+            val logo = ImageView(act).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+            logoBox.addView(logo, FrameLayout.LayoutParams(MATCH, MATCH).apply { setMargins(dp(10), dp(10), dp(10), dp(10)) })
+            val fallback = act.label("", 13f, Col.MUTED, true).apply { gravity = Gravity.CENTER; maxLines = 2 }
+            logoBox.addView(fallback, FrameLayout.LayoutParams(MATCH, MATCH).apply { setMargins(dp(6), dp(6), dp(6), dp(6)) })
+            val star = act.label("★", 14f, Col.CORAL).apply { gravity = Gravity.CENTER }
+            logoBox.addView(star, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(4), dp(6), 0) })
+            col.addView(logoBox, lp(MATCH, dp(70)))
+
+            val name = act.label("", 13f, Col.TEXT).apply {
+                gravity = Gravity.CENTER; maxLines = 1
+            }
+            col.addView(name, lp(MATCH, WRAP).apply { topMargin = dp(6) })
+
+            val holder = Tile(col, logo, fallback, name, star)
+            col.tag = holder
+            return holder
+        }
+    }
+
+    private class Tile(
+        val root: LinearLayout,
+        val logo: ImageView,
+        val fallback: TextView,
+        val name: TextView,
+        val star: TextView
+    )
+
+    companion object {
+        const val ALL = "\u0000ALL"
+        const val FAV = "\u0000FAV"
+        private fun nowClock(): String {
+            val c = java.util.Calendar.getInstance()
+            return "%02d:%02d".format(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE))
+        }
+    }
+}

@@ -4,6 +4,7 @@ package com.zaptv.pro
 object M3u {
     private val reName = Regex("tvg-name=\"([^\"]*)\"")
     private val reGroup = Regex("group-title=\"([^\"]*)\"")
+    private val reLogo = Regex("tvg-logo=\"([^\"]*)\"")
     private val reLive = Regex("/live/([^/]+)/")
 
     fun parse(text: String): List<Channel> {
@@ -11,6 +12,7 @@ object M3u {
         val lines = text.split("\n")
         var name = ""
         var group = ""
+        var logo = ""
         var num = 0
         for (raw in lines) {
             val line = raw.trim()
@@ -21,11 +23,12 @@ object M3u {
                 val tn = reName.find(line)?.groupValues?.get(1)
                 if (!tn.isNullOrBlank()) name = tn
                 group = reGroup.find(line)?.groupValues?.get(1) ?: ""
+                logo = reLogo.find(line)?.groupValues?.get(1) ?: ""
             } else if (!line.startsWith("#")) {
                 num += 1
                 val id = reLive.find(line)?.groupValues?.get(1) ?: num.toString()
-                out.add(Channel(id = id, name = name.ifBlank { "Channel $num" }, url = line, group = group, number = num))
-                name = ""; group = ""
+                out.add(Channel(id = id, name = name.ifBlank { "Channel $num" }, url = line, group = group, logo = logo, number = num))
+                name = ""; group = ""; logo = ""
             }
         }
         return out
