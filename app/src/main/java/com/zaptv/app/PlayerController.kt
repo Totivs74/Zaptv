@@ -126,17 +126,30 @@ class PlayerController(
             .setDataSourceFactory(DefaultDataSource.Factory(ctx, http))
         // Light: neighbours' playlists are fetched and parsed. Full: their first seconds of video too.
         // Full mode downloads the first seconds only for the two closest neighbours; the outer two stay light.
-        val target = TargetPreloadStatusControl<Int, DefaultPreloadManager.PreloadStatus> { rank ->
-            if (prefs.preload >= 2 && kotlin.math.abs(rank - neighbourIndex) <= 1)
-                DefaultPreloadManager.PreloadStatus.specifiedRangeLoaded(FULL_PRELOAD_MS)
-            else DefaultPreloadManager.PreloadStatus.PRELOAD_STATUS_SOURCE_PREPARED
+        val p: ExoPlayer
+        if (prefs.preload > 0) {
+            val target = TargetPreloadStatusControl<Int, DefaultPreloadManager.PreloadStatus> { rank ->
+                if (prefs.preload >= 2 && kotlin.math.abs(rank - neighbourIndex) <= 1)
+                    DefaultPreloadManager.PreloadStatus.specifiedRangeLoaded(FULL_PRELOAD_MS)
+                else DefaultPreloadManager.PreloadStatus.PRELOAD_STATUS_SOURCE_PREPARED
+            }
+            val pmBuilder = DefaultPreloadManager.Builder(ctx, target)
+                .setMediaSourceFactory(sources)
+                .setRenderersFactory(renderers)
+                .setLoadControl(load)
+            p = pmBuilder.buildExoPlayer(ExoPlayer.Builder(ctx))
+            preloadManager = pmBuilder.build()
+        } else {
+            // Preload Off: a plain player with NO preload manager at all, so there are
+            // no cached sources that can be replayed. The preload manager was keeping old
+            // live segments and looping them even when "Off" was selected.
+            p = ExoPlayer.Builder(ctx)
+                .setRenderersFactory(renderers)
+                .setMediaSourceFactory(sources)
+                .setLoadControl(load)
+                .build()
+            preloadManager = null
         }
-        val pmBuilder = DefaultPreloadManager.Builder(ctx, target)
-            .setMediaSourceFactory(sources)
-            .setRenderersFactory(renderers)
-            .setLoadControl(load)
-        val p = pmBuilder.buildExoPlayer(ExoPlayer.Builder(ctx))
-        preloadManager = pmBuilder.build()
         val b = p.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !prefs.subtitles)
         if (prefs.audioLang.isNotEmpty()) b.setPreferredAudioLanguage(prefs.audioLang)
