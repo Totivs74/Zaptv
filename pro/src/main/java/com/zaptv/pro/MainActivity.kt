@@ -90,14 +90,23 @@ class MainActivity : Activity() {
         loadAndStart()
     }
 
+    @Volatile private var loading = false
+
     private fun loadAndStart() {
+        if (loading) return
+        if (prefs.m3uUrl.isBlank()) {
+            showStatus("Press OK to open Settings and enter your playlist URL.")
+            return
+        }
+        loading = true
         showStatus("Loading channels…")
         Thread {
             val chans = Relay.loadChannels(prefs.m3uUrl)
             val cfg = Relay.fetchConfig()
             runOnUiThread {
+                loading = false
                 if (chans.isEmpty()) {
-                    showStatus("No channels. Check Settings (Menu).")
+                    showStatus("No channels. Press OK for Settings and check the URL.")
                     return@runOnUiThread
                 }
                 channels = chans
@@ -146,6 +155,9 @@ class MainActivity : Activity() {
         list.visibility = View.GONE
         playerView.requestFocus()
     }
+    private fun openSettings() {
+        startActivity(Intent(this, SettingsActivity::class.java))
+    }
 
     private fun onDigit(d: Int) {
         numberBuf += d.toString()
@@ -177,15 +189,18 @@ class MainActivity : Activity() {
             }
             KeyEvent.KEYCODE_CHANNEL_UP -> { zap(1); return true }
             KeyEvent.KEYCODE_CHANNEL_DOWN -> { zap(-1); return true }
-            KeyEvent.KEYCODE_MENU -> {
-                startActivity(Intent(this, SettingsActivity::class.java)); return true
-            }
+            KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_SETTINGS -> { openSettings(); return true }
         }
         if (!listOpen) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_UP -> { zap(1); return true }
                 KeyEvent.KEYCODE_DPAD_DOWN -> { zap(-1); return true }
-                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { showList(); return true }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                    // No channels yet (fresh install) -> go straight to Settings so the
+                    // playlist URL can be entered even on a remote with no Menu key.
+                    if (channels.isEmpty()) openSettings() else showList()
+                    return true
+                }
             }
         } else {
             if (event.keyCode == KeyEvent.KEYCODE_BACK) { hideList(); return true }
@@ -195,9 +210,8 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        // config/playlist may have changed in Settings
-        if (channels.isNotEmpty()) return
-        if (player == null) player = RelayPlayer(this, playerView, RelayConfig())
+        // Returning from Settings with a URL now set: load without a full restart.
+        if (channels.isEmpty() && prefs.m3uUrl.isNotBlank()) loadAndStart()
     }
 
     override fun onDestroy() {
