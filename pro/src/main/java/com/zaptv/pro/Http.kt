@@ -61,7 +61,7 @@ object Http {
                 setRequestProperty("User-Agent", UA)
             }
             if (c.responseCode !in 200..299) return false
-            c.inputStream.use { input -> out.outputStream.use { input.copyTo(it) } }
+            c.inputStream.use { input -> out.outputStream().use { input.copyTo(it) } }
             out.length() > 0
         } catch (e: Exception) {
             try { if (out.exists()) out.delete() } catch (_: Exception) {}
