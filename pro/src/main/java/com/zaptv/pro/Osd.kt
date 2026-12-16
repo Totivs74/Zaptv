@@ -39,14 +39,18 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
         visibility = View.GONE
     }
 
-    fun show(ch: Channel) {
+    /** Banner after a switch. [force] shows it even when the banner is off in
+     *  Settings (used while scrolling with a held button, to see where you are). */
+    fun show(ch: Channel, force: Boolean = false) {
+        val sec = act.prefs.bannerSec
+        if (sec <= 0 && !force) { hideNow(); return }
         title.text = "${ch.number}  ${ch.name}"
         fallback.text = ch.name
         Logos.load(ch.logo, logo, fallback)
         sub.text = ch.group.ifBlank { "Live TV" }
         visibility = View.VISIBLE
         removeCallbacks(hide)
-        postDelayed(hide, 4000L)
+        postDelayed(hide, (if (sec > 0) sec else 2) * 1000L)
     }
 
     fun hideNow() { removeCallbacks(hide); visibility = View.GONE }

@@ -2,6 +2,8 @@ package com.zaptv.pro
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.speech.RecognizerIntent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -27,8 +29,25 @@ class MainActivity : Activity() {
     private lateinit var osd: Osd
     private lateinit var grid: Grid
     private lateinit var options: Options
+    private lateinit var voice: VoiceOverlay
     private lateinit var status: TextView
     private lateinit var numberView: TextView
+    private lateinit var clockView: TextView
+
+    // hold OK = voice; hold up/down = scroll without playing every channel
+    private var okDown = false
+    private var okLong = false
+    private var previewIdx = -1
+    private val voiceHold = Runnable {
+        if (okDown) { okLong = true; startVoice() }
+    }
+    private val clockTick = object : Runnable {
+        override fun run() {
+            val c = java.util.Calendar.getInstance()
+            clockView.text = "%02d:%02d".format(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE))
+            h.postDelayed(this, 20_000)
+        }
+    }
 
     private var channels: List<Channel> = emptyList()
     private var current: Channel? = null
@@ -62,7 +81,12 @@ class MainActivity : Activity() {
             background = rounded(Col.CARD, dp(10).toFloat(), dp(1), Col.LINE)
             setPadding(dp(22), dp(10), dp(22), dp(10)); visibility = View.GONE
         }
-        root.addView(numberView, FrameLayout.LayoutParams(WRAP, WRAP).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(28), dp(28), 0) })
+        root.addView(numberView, FrameLayout.LayoutParams(WRAP, WRAP).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(84), dp(28), 0) })
+
+        clockView = label("", 20f, Col.TEXT, true).apply {
+            setShadowLayer(6f, 0f, 0f, 0xFF000000.toInt()); visibility = View.GONE
+        }
+        root.addView(clockView, FrameLayout.LayoutParams(WRAP, WRAP).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(28), dp(32), 0) })
 
         osd = Osd(this)
         root.addView(osd, FrameLayout.LayoutParams(MATCH, MATCH))
@@ -70,6 +94,8 @@ class MainActivity : Activity() {
         root.addView(grid, FrameLayout.LayoutParams(MATCH, MATCH))
         options = Options(this)
         root.addView(options, FrameLayout.LayoutParams(MATCH, MATCH))
+        voice = VoiceOverlay(this)
+        root.addView(voice, FrameLayout.LayoutParams(MATCH, MATCH))
 
         setContentView(root)
 
@@ -108,13 +134,17 @@ class MainActivity : Activity() {
                 val list = allChannels()
                 val start = list.firstOrNull { it.id == prefs.lastChannelId } ?: list.firstOrNull()
                 if (start != null) playChannel(start)
+                if (!prefs.openWithLast) openGrid()
             }
         }.start()
     }
 
     fun playChannel(ch: Channel) {
+        val before = current
+        if (before != null && before.id != ch.id) prefs.prevChannelId = before.id
         current = ch
         prefs.lastChannelId = ch.id
+        prefs.addRecent(ch.id)
         player.play(ch)
         osd.show(ch)
     }
@@ -134,6 +164,44 @@ class MainActivity : Activity() {
     fun openOptions() { osd.hideNow(); options.open() }
     fun closeOptions() { options.close(); playerView.requestFocus() }
     fun openSettings() { startActivity(Intent(this, SettingsActivity::class.java)) }
+
+    fun toast(text: String) = showStatus(text)
+
+    private fun previousChannel() {
+        val p = allChannels().firstOrNull { it.id == prefs.prevChannelId }
+        if (p != null) playChannel(p) else showStatus("No previous channel yet")
+    }
+
+    private fun toggleFavourite() {
+        val ch = current ?: return
+        prefs.toggleFav(ch.id)
+        showStatus(if (prefs.isFav(ch.id)) "★ Added to favourites: ${ch.name}" else "Removed from favourites: ${ch.name}")
+    }
+
+    private fun startVoice() {
+        if (!prefs.voiceEnabled) { showStatus("Voice command is off in Settings"); return }
+        osd.hideNow(); voice.start()
+    }
+
+    /** Held up/down: move a cursor and show where you are, without playing. */
+    private fun previewStep(delta: Int) {
+        val list = allChannels()
+        if (list.isEmpty()) return
+        if (previewIdx < 0) previewIdx = list.indexOfFirst { it.id == current?.id }.coerceAtLeast(0)
+        previewIdx = ((previewIdx + delta) % list.size + list.size) % list.size
+        osd.show(list[previewIdx], force = true)
+    }
+
+    private fun runAction(a: Action) {
+        when (a) {
+            Action.VOICE -> startVoice()
+            Action.GRID -> if (channels.isEmpty()) openSettings() else openGrid()
+            Action.FAVOURITE -> toggleFavourite()
+            Action.PREV_CHANNEL -> previousChannel()
+            Action.SETTINGS -> openSettings()
+            Action.OPTIONS -> if (channels.isEmpty()) openSettings() else openOptions()
+        }
+    }
 
     private fun showStatus(text: String) {
         status.text = text
@@ -163,27 +231,64 @@ class MainActivity : Activity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val down = event.action == KeyEvent.ACTION_DOWN
+        val up = event.action == KeyEvent.ACTION_UP
+        val code = event.keyCode
 
+        if (voice.visibility == View.VISIBLE) {
+            if (down && code == KeyEvent.KEYCODE_BACK) voice.close()
+            if (up && (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER)) okDown = false
+            return true
+        }
         if (options.visibility == View.VISIBLE) {
-            if (down && event.keyCode == KeyEvent.KEYCODE_BACK) { closeOptions(); return true }
+            if (down && code == KeyEvent.KEYCODE_BACK) { closeOptions(); return true }
             return super.dispatchKeyEvent(event)
         }
         if (grid.visibility == View.VISIBLE) {
-            if (down && event.keyCode == KeyEvent.KEYCODE_BACK) { closeGrid(); return true }
+            if (down && code == KeyEvent.KEYCODE_BACK) { closeGrid(); return true }
             return super.dispatchKeyEvent(event)
         }
 
-        if (!down) return super.dispatchKeyEvent(event)
-        when (event.keyCode) {
-            KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_1, KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_3,
-            KeyEvent.KEYCODE_4, KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_7,
-            KeyEvent.KEYCODE_8, KeyEvent.KEYCODE_9 -> { onDigit(event.keyCode - KeyEvent.KEYCODE_0); return true }
-            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> { zap(1); return true }
-            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { zap(-1); return true }
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
-                if (channels.isEmpty()) openSettings() else openGrid()
-                return true
+        // OK: short press = channel grid, hold = voice command (when voice is on "Hold OK")
+        if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
+            val voiceOnHold = prefs.voiceEnabled && prefs.keyFor(Action.VOICE) == KeyMap.LONG_OK
+            if (down && event.repeatCount == 0) {
+                okDown = true; okLong = false
+                if (voiceOnHold && channels.isNotEmpty()) h.postDelayed(voiceHold, 600)
+            } else if (up) {
+                h.removeCallbacks(voiceHold)
+                if (okDown && !okLong) { if (channels.isEmpty()) openSettings() else openGrid() }
+                okDown = false
             }
+            return true
+        }
+
+        // Up/down: one press = switch now; holding = scroll, play where you let go
+        val step = when (code) {
+            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> 1
+            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> -1
+            else -> 0
+        }
+        if (step != 0) {
+            if (down && event.repeatCount == 0) { previewIdx = -1; zap(step) }
+            else if (down) previewStep(step)
+            else if (up && previewIdx >= 0) {
+                val list = allChannels()
+                list.getOrNull(previewIdx)?.let { playChannel(it) }
+                previewIdx = -1
+            }
+            return true
+        }
+
+        if (!down) return super.dispatchKeyEvent(event)
+        if (event.repeatCount > 0) return true
+
+        // digits: channel numbers
+        if (code in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9) { onDigit(code - KeyEvent.KEYCODE_0); return true }
+
+        // buttons the user assigned in Settings > Remote keys
+        KeyMap.actionFor(prefs, code)?.let { runAction(it); return true }
+
+        when (code) {
             KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_SETTINGS -> {
                 if (channels.isEmpty()) openSettings() else openOptions()
                 return true
@@ -192,14 +297,47 @@ class MainActivity : Activity() {
         return super.dispatchKeyEvent(event)
     }
 
+    // ---- voice permission / system voice screen ----
+
+    @Deprecated("Deprecated in Java")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_MIC) {
+            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) voice.start()
+            else showStatus("Microphone permission is needed for voice command")
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_VOICE && resultCode == RESULT_OK) {
+            voice.handle(data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) ?: arrayListOf())
+        }
+    }
+
     override fun onResume() {
         super.onResume()
+        h.removeCallbacks(clockTick)
+        if (prefs.showClock) { clockView.visibility = View.VISIBLE; clockTick.run() } else clockView.visibility = View.GONE
+        if (channels.isNotEmpty()) player.setResize(prefs.resizeMode)
         if (channels.isEmpty() && prefs.m3uUrl.isNotBlank()) loadAndStart()
+    }
+
+    override fun onPause() {
+        h.removeCallbacks(clockTick)
+        voice.close()
+        super.onPause()
     }
 
     override fun onDestroy() {
         Telemetry.stop()
         player.release()
         super.onDestroy()
+    }
+
+    companion object {
+        const val REQ_MIC = 41
+        const val REQ_VOICE = 42
     }
 }

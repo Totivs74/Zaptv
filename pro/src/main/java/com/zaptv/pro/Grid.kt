@@ -47,7 +47,10 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         gridView.horizontalSpacing = dp(12)
         gridView.verticalSpacing = dp(12)
         gridView.isFocusable = true
-        gridView.setSelector(android.R.color.transparent)
+        // A clear cyan frame on the selected tile (the old transparent selector made
+        // it impossible to see where you were).
+        gridView.setSelector(rounded(Col.FOCUS_FILL, dp(12).toFloat(), dp(3), Col.ACCENT))
+        gridView.setDrawSelectorOnTop(true)
         gridView.adapter = adapter
         gridView.setOnItemClickListener { _, _, pos, _ ->
             shown.getOrNull(pos)?.let { act.playChannel(it); act.closeGrid() }
@@ -68,6 +71,8 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
     }
 
     fun open() {
+        gridView.numColumns = if (act.prefs.gridCols >= 6) 6 else 5
+        clock.visibility = if (act.prefs.showClock) View.VISIBLE else View.GONE
         rebuildTabs()
         applyTab()
         visibility = View.VISIBLE
@@ -85,11 +90,12 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
 
     private fun rebuildTabs() {
         val groups = act.allChannels().map { it.group }.filter { it.isNotBlank() }.distinct()
-        tabs = listOf(ALL, FAV) + groups
+        tabs = listOf(ALL, FAV, RECENT) + groups
         if (tab !in tabs) tab = ALL
         tabRow.removeAllViews()
         for (name in tabs) {
-            val p = pill(if (name == FAV) "★ Favourites" else name) { tab = name; applyTab(); gridView.requestFocus() }
+            val title = when (name) { FAV -> "★ Favourites"; RECENT -> "Recent"; ALL -> "All"; else -> name }
+            val p = pill(title) { tab = name; applyTab(); gridView.requestFocus() }
             p.isActivated = (name == tab)
             tabRow.addView(p, lp(WRAP, WRAP).apply { rightMargin = dp(8) })
         }
@@ -100,6 +106,7 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         shown = when (tab) {
             ALL -> all
             FAV -> all.filter { act.prefs.isFav(it.id) }
+            RECENT -> act.prefs.recent.mapNotNull { id -> all.firstOrNull { it.id == id } }
             else -> all.filter { it.group == tab }
         }
         adapter.notifyDataSetChanged()
@@ -157,6 +164,7 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
     companion object {
         const val ALL = "\u0000ALL"
         const val FAV = "\u0000FAV"
+        const val RECENT = "\u0000RECENT"
         private fun nowClock(): String {
             val c = java.util.Calendar.getInstance()
             return "%02d:%02d".format(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE))
