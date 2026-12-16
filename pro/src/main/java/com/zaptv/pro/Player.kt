@@ -39,6 +39,28 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
     private var lastH = 0
 
     private val h = Handler(Looper.getMainLooper())
+
+    // quick reconnect: no picture soon after tuning -> retry straight away
+    private val firstCheckMs = 3000L
+    private val nextCheckMs = 5000L
+    private val maxQuickRetries = 2
+    private var quickRetries = 0
+    private val startGuard = Runnable {
+        if (player != null && current != null && !firstFrameDone) {
+            if (quickRetries < maxQuickRetries) {
+                quickRetries++
+                Telemetry.event("quick_reconnect", current?.id, mapOf(
+                    "try" to quickRetries,
+                    "after_ms" to (System.currentTimeMillis() - tZap)))
+                reconnectLive("no_picture")
+            }
+        }
+    }
+
+    private fun armStartGuard(delayMs: Long) {
+        h.removeCallbacks(startGuard)
+        h.postDelayed(startGuard, delayMs)
+    }
     private val monitor = object : Runnable {
         override fun run() {
             tick()
@@ -92,6 +114,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
                     Player.STATE_READY -> {
                         if (!firstFrameDone) {
                             firstFrameDone = true
+                            h.removeCallbacks(startGuard)
                             Telemetry.event("ready", current?.id, mapOf("zap_ms" to (System.currentTimeMillis() - tZap)))
                         }
                     }
@@ -150,6 +173,8 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         lastPos = -1L
         noProgressTicks = 0
         lastW = 0; lastH = 0
+        quickRetries = 0
+        armStartGuard(firstCheckMs)
         Telemetry.event("zap", ch.id, mapOf("name" to ch.name))
         Relay.notify(ch.id)
 
@@ -173,7 +198,13 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         val ch = current ?: return
         Telemetry.event("reconnect", ch.id, mapOf("why" to why))
         p.stop()
+        val wasPlaying = firstFrameDone
         firstFrameDone = false
+        // after a quick retry, check again a bit later; a mid-play reconnect
+        // gets one fresh quick-retry budget
+        if (wasPlaying) quickRetries = 0
+        if (quickRetries < maxQuickRetries) armStartGuard(if (quickRetries == 0) firstCheckMs else nextCheckMs)
+        else h.removeCallbacks(startGuard)
         lastPos = -1L
         noProgressTicks = 0
         val item = MediaItem.Builder()
@@ -226,6 +257,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
 
     fun release() {
         h.removeCallbacks(monitor)
+        h.removeCallbacks(startGuard)
         view.player = null
         player?.release()
         player = null
