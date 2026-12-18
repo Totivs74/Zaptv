@@ -100,6 +100,7 @@ class MainActivity : Activity() {
         setContentView(root)
 
         player = RelayPlayer(this, playerView, RelayConfig())
+        player.onGiveUp = { msg -> showStatus(msg, 10_000) }
         loadAndStart()
     }
 
@@ -203,11 +204,11 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showStatus(text: String) {
+    private fun showStatus(text: String, ms: Long = 3500) {
         status.text = text
         status.visibility = View.VISIBLE
         h.removeCallbacks(hideStatus)
-        h.postDelayed(hideStatus, 3500)
+        h.postDelayed(hideStatus, ms)
     }
 
     private fun onDigit(d: Int) {

@@ -94,6 +94,55 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         h.postDelayed(startGuard, firstCheckMs)
     }
 
+    // Errors: retry at once, then back off (1, 2, 4, 8 s) instead of retrying many
+    // times a second. Give up after 6 failures with no picture in between (2 for
+    // errors that can never fix themselves, e.g. a picture format this TV's decoder
+    // can't play) and tell the viewer, so the app never looks frozen in a loop.
+    // Any zap starts fresh; a picture appearing resets the count.
+    var onGiveUp: ((String) -> Unit)? = null
+    private val maxErrorTries = 6
+    private val maxUnfixableTries = 2
+    private val unfixable = setOf(
+        PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+        PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED,
+        PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
+        PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED
+    )
+    private var errorCount = 0
+    private var pendingWhy = ""
+    private val errorRetry = Runnable { reconnectLive(pendingWhy) }
+
+    private fun handleError(error: PlaybackException) {
+        errorCount++
+        h.removeCallbacks(errorRetry)
+        val cantFix = error.errorCode in unfixable
+        val limit = if (cantFix) maxUnfixableTries else maxErrorTries
+        if (errorCount >= limit) { giveUp(error, cantFix); return }
+        val why = "error:${error.errorCodeName}"
+        if (errorCount == 1) {
+            reconnectLive(why)
+        } else {
+            h.removeCallbacks(startGuard)            // the timed retry below owns this load
+            pendingWhy = why
+            val delay = minOf(1000L shl (errorCount - 2), 8000L)
+            Telemetry.event("retry_wait", current?.id, mapOf("try" to errorCount, "wait_ms" to delay))
+            h.postDelayed(errorRetry, delay)
+        }
+    }
+
+    private fun giveUp(error: PlaybackException, cantFix: Boolean) {
+        h.removeCallbacks(startGuard)
+        h.removeCallbacks(errorRetry)
+        player?.stop()
+        val ch = current
+        Telemetry.event("give_up", ch?.id, mapOf("code" to error.errorCodeName, "tries" to errorCount))
+        val name = ch?.name ?: "This channel"
+        onGiveUp?.invoke(
+            if (cantFix) "This TV can't play $name's picture format. Please choose another channel."
+            else "Can't play $name right now. Try another channel, or come back to it later."
+        )
+    }
+
     private val monitor = object : Runnable {
         override fun run() {
             tick()
@@ -147,6 +196,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
                     Player.STATE_READY -> {
                         if (!firstFrameDone) {
                             firstFrameDone = true
+                            errorCount = 0
                             h.removeCallbacks(startGuard)
                             Telemetry.event("ready", current?.id, mapOf("zap_ms" to (System.currentTimeMillis() - tZap)))
                         }
@@ -161,7 +211,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
 
             override fun onPlayerError(error: PlaybackException) {
                 Telemetry.event("error", current?.id, mapOf("code" to error.errorCodeName, "msg" to (error.message ?: "")))
-                reconnectLive("error:${error.errorCodeName}")
+                handleError(error)
             }
 
             override fun onPositionDiscontinuity(
@@ -207,6 +257,8 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         noProgressTicks = 0
         lastW = 0; lastH = 0
         quickRetries = 0
+        errorCount = 0
+        h.removeCallbacks(errorRetry)
         watchLoad()
         Telemetry.event("zap", ch.id, mapOf("name" to ch.name))
         Relay.notify(ch.id)
@@ -291,6 +343,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
     fun release() {
         h.removeCallbacks(monitor)
         h.removeCallbacks(startGuard)
+        h.removeCallbacks(errorRetry)
         view.player = null
         player?.release()
         player = null
