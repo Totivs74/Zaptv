@@ -40,27 +40,60 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
 
     private val h = Handler(Looper.getMainLooper())
 
-    // quick reconnect: no picture soon after tuning -> retry straight away
+    // Quick reconnect, only when a load is really stuck. After tuning (or a
+    // reconnect) we watch how much video has been buffered:
+    //  - nothing at all after 3 s           -> stuck, reconnect
+    //  - it was arriving but stopped 3 s     -> stuck, reconnect
+    //  - still not playing after 8 s         -> too slow, reconnect
+    // While data keeps arriving we leave it alone: a heavy 1080p channel over a
+    // long distance can need 3-6 s, and restarting it only made it slower.
+    // At most maxQuickRetries per channel change, so it can never loop.
     private val firstCheckMs = 3000L
-    private val nextCheckMs = 5000L
+    private val checkEveryMs = 500L
+    private val stalledMs = 3000L
+    private val giveUpMs = 8000L
     private val maxQuickRetries = 2
     private var quickRetries = 0
-    private val startGuard = Runnable {
-        if (player != null && current != null && !firstFrameDone) {
-            if (quickRetries < maxQuickRetries) {
-                quickRetries++
-                Telemetry.event("quick_reconnect", current?.id, mapOf(
-                    "try" to quickRetries,
-                    "after_ms" to (System.currentTimeMillis() - tZap)))
-                reconnectLive("no_picture")
+    private var tLoad = 0L
+    private var lastBuf = 0L
+    private var lastProgressAt = 0L
+    private val startGuard = object : Runnable {
+        override fun run() {
+            val p = player ?: return
+            if (current == null || firstFrameDone) return
+            if (quickRetries >= maxQuickRetries) return
+            val now = System.currentTimeMillis()
+            val elapsed = now - tLoad
+            val buf = p.totalBufferedDuration
+            if (buf > lastBuf) { lastBuf = buf; lastProgressAt = now }
+            val reason = when {
+                buf <= 0L -> "nothing_arrived"
+                now - lastProgressAt >= stalledMs -> "stopped_arriving"
+                elapsed >= giveUpMs -> "too_slow"
+                else -> null
             }
+            if (reason == null) {
+                h.postDelayed(this, checkEveryMs)     // data is flowing: keep waiting
+                return
+            }
+            quickRetries++
+            Telemetry.event("quick_reconnect", current?.id, mapOf(
+                "try" to quickRetries,
+                "reason" to reason,
+                "buf_ms" to buf,
+                "after_ms" to (now - tZap)))
+            reconnectLive("no_picture")
         }
     }
 
-    private fun armStartGuard(delayMs: Long) {
+    /** A new load just began (zap or reconnect): start watching it. */
+    private fun watchLoad() {
         h.removeCallbacks(startGuard)
-        h.postDelayed(startGuard, delayMs)
+        val now = System.currentTimeMillis()
+        tLoad = now; lastBuf = 0L; lastProgressAt = now
+        h.postDelayed(startGuard, firstCheckMs)
     }
+
     private val monitor = object : Runnable {
         override fun run() {
             tick()
@@ -174,7 +207,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         noProgressTicks = 0
         lastW = 0; lastH = 0
         quickRetries = 0
-        armStartGuard(firstCheckMs)
+        watchLoad()
         Telemetry.event("zap", ch.id, mapOf("name" to ch.name))
         Relay.notify(ch.id)
 
@@ -203,7 +236,7 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         // after a quick retry, check again a bit later; a mid-play reconnect
         // gets one fresh quick-retry budget
         if (wasPlaying) quickRetries = 0
-        if (quickRetries < maxQuickRetries) armStartGuard(if (quickRetries == 0) firstCheckMs else nextCheckMs)
+        if (quickRetries < maxQuickRetries) watchLoad()
         else h.removeCallbacks(startGuard)
         lastPos = -1L
         noProgressTicks = 0
