@@ -38,6 +38,10 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         val tabScroll = HorizontalScrollView(act).apply { isHorizontalScrollBarEnabled = false }
         tabScroll.addView(tabRow)
         top.addView(tabScroll, lp(0, WRAP, 1f))
+        val guide = pill("TV guide") { act.openGuide(selectedChannel()) }
+        top.addView(guide, lp(WRAP, WRAP).apply { leftMargin = dp(10) })
+        val recs = pill("Recordings") { act.openRecordings() }
+        top.addView(recs, lp(WRAP, WRAP).apply { leftMargin = dp(10) })
         val settings = pill("Settings") { act.openSettings() }
         top.addView(settings, lp(WRAP, WRAP).apply { leftMargin = dp(10) })
         top.addView(clock, lp(WRAP, WRAP).apply { leftMargin = dp(16) })
@@ -88,6 +92,10 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         visibility = View.GONE
     }
 
+    /** The tile you are on (or the playing channel). */
+    fun selectedChannel(): Channel? =
+        shown.getOrNull(gridView.selectedItemPosition) ?: act.currentChannel()
+
     private fun rebuildTabs() {
         val groups = act.allChannels().map { it.group }.filter { it.isNotBlank() }.distinct()
         tabs = listOf(ALL, FAV, RECENT) + groups
@@ -123,6 +131,9 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
             holder.name.text = ch.name
             holder.fallback.text = ch.name
             holder.star.visibility = if (act.prefs.isFav(ch.id)) View.VISIBLE else View.GONE
+            val now = Epg.now(ch.id)
+            holder.prog.text = now?.title ?: ""
+            holder.prog.visibility = if (now != null) View.VISIBLE else View.INVISIBLE
             Logos.load(ch.logo, holder.logo, holder.fallback)
             return holder.root
         }
@@ -146,8 +157,13 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
                 gravity = Gravity.CENTER; maxLines = 1
             }
             col.addView(name, lp(MATCH, WRAP).apply { topMargin = dp(6) })
+            val prog = act.label("", 11f, Col.MUTED).apply {
+                gravity = Gravity.CENTER; isSingleLine = true
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }
+            col.addView(prog, lp(MATCH, WRAP).apply { topMargin = dp(2) })
 
-            val holder = Tile(col, logo, fallback, name, star)
+            val holder = Tile(col, logo, fallback, name, star, prog)
             col.tag = holder
             return holder
         }
@@ -158,7 +174,8 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         val logo: ImageView,
         val fallback: TextView,
         val name: TextView,
-        val star: TextView
+        val star: TextView,
+        val prog: TextView
     )
 
     companion object {

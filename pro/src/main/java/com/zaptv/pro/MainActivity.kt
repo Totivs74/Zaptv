@@ -29,6 +29,8 @@ class MainActivity : Activity() {
     private lateinit var osd: Osd
     private lateinit var grid: Grid
     private lateinit var options: Options
+    private lateinit var guide: GuideOverlay
+    private lateinit var recordings: RecordingsOverlay
     private lateinit var voice: VoiceOverlay
     private lateinit var status: TextView
     private lateinit var numberView: TextView
@@ -94,6 +96,10 @@ class MainActivity : Activity() {
         root.addView(grid, FrameLayout.LayoutParams(MATCH, MATCH))
         options = Options(this)
         root.addView(options, FrameLayout.LayoutParams(MATCH, MATCH))
+        guide = GuideOverlay(this)
+        root.addView(guide, FrameLayout.LayoutParams(MATCH, MATCH))
+        recordings = RecordingsOverlay(this)
+        root.addView(recordings, FrameLayout.LayoutParams(MATCH, MATCH))
         voice = VoiceOverlay(this)
         root.addView(voice, FrameLayout.LayoutParams(MATCH, MATCH))
 
@@ -129,6 +135,7 @@ class MainActivity : Activity() {
                 }
                 channels = chans
                 Telemetry.start(prefs.device, cfg.logEveryMs, cfg.telemetry)
+                Epg.start()
                 player.updateConfig(cfg)
                 player.init()
                 player.setResize(prefs.resizeMode)
@@ -166,6 +173,16 @@ class MainActivity : Activity() {
     fun closeOptions() { options.close(); playerView.requestFocus() }
     fun openSettings() { startActivity(Intent(this, SettingsActivity::class.java)) }
 
+    /** TV guide for [c] (or the playing channel). Opening it does not change what plays. */
+    fun openGuide(c: Channel?) {
+        val ch = c ?: current ?: allChannels().firstOrNull() ?: return
+        osd.hideNow(); grid.close(); options.close()
+        guide.open(ch)
+    }
+    fun closeGuide() { guide.close(); playerView.requestFocus() }
+    fun openRecordings() { osd.hideNow(); grid.close(); options.close(); recordings.open() }
+    fun closeRecordings() { recordings.close(); playerView.requestFocus() }
+
     fun toast(text: String) = showStatus(text)
 
     private fun previousChannel() {
@@ -201,6 +218,8 @@ class MainActivity : Activity() {
             Action.PREV_CHANNEL -> previousChannel()
             Action.SETTINGS -> openSettings()
             Action.OPTIONS -> if (channels.isEmpty()) openSettings() else openOptions()
+            Action.GUIDE -> if (channels.isEmpty()) openSettings() else openGuide(null)
+            Action.RECORDINGS -> openRecordings()
         }
     }
 
@@ -239,6 +258,16 @@ class MainActivity : Activity() {
             if (down && code == KeyEvent.KEYCODE_BACK) voice.close()
             if (up && (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER)) okDown = false
             return true
+        }
+        if (recordings.visibility == View.VISIBLE) {
+            if (down && code == KeyEvent.KEYCODE_BACK) { closeRecordings(); return true }
+            return super.dispatchKeyEvent(event)
+        }
+        if (guide.visibility == View.VISIBLE) {
+            if (down && code == KeyEvent.KEYCODE_BACK) { closeGuide(); return true }
+            if (down && event.repeatCount == 0 && code == KeyEvent.KEYCODE_CHANNEL_UP) { guide.shift(1); return true }
+            if (down && event.repeatCount == 0 && code == KeyEvent.KEYCODE_CHANNEL_DOWN) { guide.shift(-1); return true }
+            return super.dispatchKeyEvent(event)
         }
         if (options.visibility == View.VISIBLE) {
             if (down && code == KeyEvent.KEYCODE_BACK) { closeOptions(); return true }

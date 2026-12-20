@@ -9,7 +9,9 @@ enum class Action(val label: String, val defaultKey: Int) {
     FAVOURITE("Add / remove favourite", KeyEvent.KEYCODE_PROG_YELLOW),
     PREV_CHANNEL("Previous channel", KeyEvent.KEYCODE_PROG_RED),
     SETTINGS("Settings", KeyEvent.KEYCODE_PROG_BLUE),
-    OPTIONS("Options (picture, favourite, hide)", KeyEvent.KEYCODE_MENU)
+    OPTIONS("Options (picture, favourite, hide)", KeyEvent.KEYCODE_MENU),
+    GUIDE("TV guide", KeyEvent.KEYCODE_GUIDE),
+    RECORDINGS("Recordings", KeyEvent.KEYCODE_DVR)
 }
 
 object KeyMap {

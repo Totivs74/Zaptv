@@ -13,6 +13,9 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
     private val title = act.label("", 22f, Col.TEXT, true)
     private val sub = act.label("", 15f, Col.MUTED)
     private val live = act.label("● LIVE", 12f, Col.CORAL, true)
+    private val nowLine = act.label("", 15f, Col.TEXT)
+    private val bar = act.progressBar(0f)
+    private val nextLine = act.label("", 14f, Col.MUTED)
     private val hide = Runnable { visibility = View.GONE }
 
     init {
@@ -33,6 +36,11 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
         row.addView(sub, lp(0, WRAP, 1f))
         row.addView(live, lp(WRAP, WRAP).apply { leftMargin = dp(12) })
         info.addView(row, lp(MATCH, WRAP).apply { topMargin = dp(6) })
+        // TV guide: what is on now (with a progress bar) and next
+        for (t in listOf(nowLine, nextLine)) { t.isSingleLine = true; t.ellipsize = android.text.TextUtils.TruncateAt.END }
+        info.addView(nowLine, lp(MATCH, WRAP).apply { topMargin = dp(10) })
+        info.addView(bar, lp(MATCH, dp(4)).apply { topMargin = dp(6) })
+        info.addView(nextLine, lp(MATCH, WRAP).apply { topMargin = dp(6) })
         card.addView(info, lp(0, WRAP, 1f))
 
         addView(card, LayoutParams(MATCH, WRAP, Gravity.BOTTOM).apply { setMargins(dp(28), 0, dp(28), dp(24)) })
@@ -48,6 +56,19 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
         fallback.text = ch.name
         Logos.load(ch.logo, logo, fallback)
         sub.text = ch.group.ifBlank { "Live TV" }
+        val now = Epg.now(ch.id)
+        val next = Epg.next(ch.id)
+        if (now != null) {
+            nowLine.text = "Now   ${Epg.hm(now.start)}–${Epg.hm(now.end)}   ${now.title}"
+            setProgress(bar, Epg.progress(now))
+            nowLine.visibility = View.VISIBLE; bar.visibility = View.VISIBLE
+        } else {
+            nowLine.visibility = View.GONE; bar.visibility = View.GONE
+        }
+        if (next != null) {
+            nextLine.text = "Next  ${Epg.hm(next.start)}   ${next.title}"
+            nextLine.visibility = View.VISIBLE
+        } else nextLine.visibility = View.GONE
         visibility = View.VISIBLE
         removeCallbacks(hide)
         postDelayed(hide, (if (sec > 0) sec else 2) * 1000L)

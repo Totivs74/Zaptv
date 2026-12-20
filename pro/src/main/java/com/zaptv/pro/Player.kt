@@ -7,6 +7,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
@@ -35,6 +36,13 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
     // stall / loop detection
     private var lastPos = -1L
     private var noProgressTicks = 0
+    // "Is it really playing?" is judged by picture frames shown and by the stream's
+    // real clock, NOT by the position number: on a live channel that number counts
+    // from the start of the relay's sliding window and can stay put (or even go
+    // down) while playback is perfectly fine, which caused false "stall" reconnects.
+    private var lastFrames = -1L
+    private var lastAbs = Long.MIN_VALUE
+    private val tlWindow = Timeline.Window()
     private var lastW = 0
     private var lastH = 0
 
@@ -255,6 +263,8 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         firstFrameDone = false
         lastPos = -1L
         noProgressTicks = 0
+        lastFrames = -1L
+        lastAbs = Long.MIN_VALUE
         lastW = 0; lastH = 0
         quickRetries = 0
         errorCount = 0
@@ -292,6 +302,8 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         else h.removeCallbacks(startGuard)
         lastPos = -1L
         noProgressTicks = 0
+        lastFrames = -1L
+        lastAbs = Long.MIN_VALUE
         val item = MediaItem.Builder()
             .setUri(ch.url)
             .setLiveConfiguration(
@@ -310,7 +322,19 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         val p = player ?: return
         if (p.playbackState == Player.STATE_READY && p.playWhenReady) {
             val pos = p.currentPosition
-            val progressed = lastPos < 0 || (pos - lastPos) > 250
+            val frames = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() } ?: -1L
+            var abs = pos
+            val tl = p.currentTimeline
+            if (!tl.isEmpty && p.currentMediaItemIndex < tl.windowCount) {
+                tl.getWindow(p.currentMediaItemIndex, tlWindow)
+                if (tlWindow.windowStartTimeMs != C.TIME_UNSET) abs = tlWindow.windowStartTimeMs + pos
+            }
+            val firstLook = lastFrames < 0 && lastAbs == Long.MIN_VALUE
+            val framesMoved = frames >= 0 && lastFrames >= 0 && frames != lastFrames   // up, or reset by a new decoder
+            val clockMoved = lastAbs != Long.MIN_VALUE && abs - lastAbs > 250
+            val progressed = firstLook || framesMoved || clockMoved
+            lastFrames = frames
+            lastAbs = abs
             if (progressed) {
                 noProgressTicks = 0
             } else {
@@ -325,7 +349,8 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
                     "pos" to pos,
                     "buf_ahead" to (p.totalBufferedDuration),
                     "live_off" to (if (liveOff == C.TIME_UNSET) -1 else liveOff),
-                    "h" to lastH
+                    "h" to lastH,
+                    "fr" to frames
                 )
             )
 
@@ -337,6 +362,8 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
             }
         } else {
             lastPos = -1L
+            lastFrames = -1L
+            lastAbs = Long.MIN_VALUE
         }
     }
 

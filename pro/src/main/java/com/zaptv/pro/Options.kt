@@ -21,6 +21,8 @@ class Options(private val act: MainActivity) : FrameLayout(act) {
         firstRow = row("Picture", picVal) { cyclePicture() }
         row("Favourite", favVal) { toggleFav() }
         row("Hide channel", hideVal) { toggleHide() }
+        row("TV guide", act.label("›", 15f)) { act.closeOptions(); act.openGuide(null) }
+        row("Recordings", act.label("›", 15f)) { act.closeOptions(); act.openRecordings() }
         panel.addView(act.label("OK: change     Back: close", 12f, Col.MUTED), lp(WRAP, WRAP).apply { topMargin = dp(10) })
         addView(panel, LayoutParams(dp(380), WRAP, Gravity.END or Gravity.CENTER_VERTICAL).apply { rightMargin = dp(28) })
         visibility = View.GONE
