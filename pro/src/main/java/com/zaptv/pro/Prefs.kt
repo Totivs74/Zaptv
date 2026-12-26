@@ -91,6 +91,15 @@ class Prefs(ctx: Context) {
         set(v) = sp.edit().putInt("grid_cols", v).apply()
 
     // ---- remote keys ----
+    // ---- recordings: where you stopped, and which ones you have opened ----
+    fun resumeMs(id: String): Long = sp.getLong("resume_" + id, 0L)
+    fun setResume(id: String, ms: Long) { sp.edit().putLong("resume_" + id, ms).apply() }
+    fun clearResume(id: String) { sp.edit().remove("resume_" + id).apply() }
+    fun isWatched(id: String) = idSet("watched").contains(id)
+    fun markWatched(id: String) {
+        val s = idSet("watched"); s.add(id); sp.edit().putStringSet("watched", s).apply()
+    }
+
     fun keyFor(a: Action): Int = sp.getInt("key_" + a.name, a.defaultKey)
     fun setKeyFor(a: Action, code: Int) {
         val e = sp.edit()

@@ -367,6 +367,13 @@ class RelayPlayer(private val ctx: Context, private val view: PlayerView, privat
         }
     }
 
+    /** Stop live playback while a recording plays (play(ch) starts it again). */
+    fun pauseLive() {
+        h.removeCallbacks(startGuard)
+        h.removeCallbacks(errorRetry)
+        player?.stop()
+    }
+
     fun release() {
         h.removeCallbacks(monitor)
         h.removeCallbacks(startGuard)

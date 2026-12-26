@@ -92,6 +92,14 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         visibility = View.GONE
     }
 
+    private var recChannels: Set<String> = emptySet()
+
+    /** Recording status changed: redraw the ● REC marks. */
+    fun refreshMarks() {
+        val now = Rec.recordingChannels()
+        if (now != recChannels) { recChannels = now; if (visibility == View.VISIBLE) adapter.notifyDataSetChanged() }
+    }
+
     /** The tile you are on (or the playing channel). */
     fun selectedChannel(): Channel? =
         shown.getOrNull(gridView.selectedItemPosition) ?: act.currentChannel()
@@ -131,6 +139,7 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
             holder.name.text = ch.name
             holder.fallback.text = ch.name
             holder.star.visibility = if (act.prefs.isFav(ch.id)) View.VISIBLE else View.GONE
+            holder.rec.visibility = if (ch.id in recChannels) View.VISIBLE else View.GONE
             val now = Epg.now(ch.id)
             holder.prog.text = now?.title ?: ""
             holder.prog.visibility = if (now != null) View.VISIBLE else View.INVISIBLE
@@ -163,7 +172,11 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
             }
             col.addView(prog, lp(MATCH, WRAP).apply { topMargin = dp(2) })
 
-            val holder = Tile(col, logo, fallback, name, star, prog)
+            val rec = act.label("● REC", 10f, 0xFFFFFFFF.toInt(), true).apply {
+                background = rounded(0xFFC2361C.toInt(), dp(4).toFloat()); setPadding(dp(5), dp(1), dp(5), dp(1)); visibility = View.GONE
+            }
+            logoBox.addView(rec, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.START).apply { setMargins(dp(4), dp(4), 0, 0) })
+            val holder = Tile(col, logo, fallback, name, star, prog, rec)
             col.tag = holder
             return holder
         }
@@ -175,7 +188,8 @@ class Grid(private val act: MainActivity) : FrameLayout(act) {
         val fallback: TextView,
         val name: TextView,
         val star: TextView,
-        val prog: TextView
+        val prog: TextView,
+        val rec: TextView
     )
 
     companion object {

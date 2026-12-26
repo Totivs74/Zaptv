@@ -28,11 +28,9 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
     private val dTime = act.label("", 15f, Col.ACCENT)
     private val dDesc = act.label("", 15f, Col.MUTED)
     private val dBar = act.progressBar(0f)
-    private val recBtn: TextView
-    private val seriesBtn: TextView
-    private val watchBtn: TextView
     private val prevPill: TextView
     private var firstRow: View? = null
+    private val dState = act.label("", 14f, Col.CORAL, true)
 
     init {
         setBackgroundColor(Col.DIM)
@@ -64,7 +62,7 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
         scroll.isVerticalScrollBarEnabled = false
         scroll.addView(list, LayoutParams(MATCH, WRAP))
         left.addView(scroll, lp(MATCH, 0, 1f))
-        left.addView(act.label("◀ ▶ / CH+ CH−: other channel     Back: close", 12f, Col.SUBTLE),
+        left.addView(act.label("Left / Right: other channel  ·  OK: record choices  ·  Back: close   (● will be recorded, ◎ every episode)", 13f, Col.MUTED),
             lp(WRAP, WRAP).apply { topMargin = dp(10) })
         root.addView(left, lp(0, MATCH, 1.15f))
 
@@ -81,17 +79,8 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
         dDesc.setLineSpacing(0f, 1.15f)
         card.addView(dDesc, lp(MATCH, WRAP).apply { topMargin = dp(14) })
         card.addView(View(act), lp(MATCH, 0, 1f))
-        val btns = act.vbox()
-        recBtn = button("●  Record this programme")
-        seriesBtn = button("◎  Record every episode")
-        watchBtn = button("▶  Watch this channel")
-        watchBtn.setOnClickListener { ch?.let { act.playChannel(it) }; act.closeGuide() }
-        btns.addView(recBtn, lp(MATCH, WRAP).apply { bottomMargin = dp(8) })
-        btns.addView(seriesBtn, lp(MATCH, WRAP).apply { bottomMargin = dp(8) })
-        btns.addView(watchBtn, lp(MATCH, WRAP))
-        card.addView(btns, lp(MATCH, WRAP))
-        card.addView(act.label("Recording is a preview: these buttons do nothing yet.", 11f, Col.SUBTLE),
-            lp(WRAP, WRAP).apply { topMargin = dp(10) })
+        card.addView(dState, lp(MATCH, WRAP).apply { bottomMargin = dp(8) })
+        card.addView(act.label("OK on a programme: Record this · Record every episode · Watch now", 13f, Col.MUTED), lp(MATCH, WRAP))
         root.addView(card, lp(0, MATCH, 1f).apply { leftMargin = dp(24) })
 
         visibility = View.GONE
@@ -121,10 +110,18 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
         ch = c
         build()
         visibility = View.VISIBLE
-        (firstRow ?: watchBtn).requestFocus()
+        (firstRow ?: prevPill).requestFocus()
     }
 
     fun close() { visibility = View.GONE }
+
+    /** Recordings changed: redraw the marks, keeping the programme you are on. */
+    fun refreshIfOpen() {
+        if (visibility != View.VISIBLE || act.choiceOpen()) return
+        val idx = (0 until list.childCount).indexOfFirst { list.getChildAt(it).hasFocus() }
+        build()
+        if (idx >= 0) list.getChildAt(idx.coerceAtMost(list.childCount - 1))?.requestFocus()
+    }
 
     /** Previous / next channel in the guide (does not change what is playing). */
     fun shift(delta: Int) {
@@ -133,7 +130,7 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
         val i = all.indexOfFirst { it.id == ch?.id }.coerceAtLeast(0)
         ch = all[((i + delta) % all.size + all.size) % all.size]
         build()
-        (firstRow ?: watchBtn).requestFocus()
+        (firstRow ?: prevPill).requestFocus()
     }
 
     private fun build() {
@@ -169,13 +166,17 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
             if (p.start <= now && now < p.end) {
                 row.addView(act.label("NOW", 11f, Col.CORAL, true), lp(WRAP, WRAP).apply { leftMargin = dp(10) })
             }
+            val planned = Rec.plannedAt(c.id, p.start)
+            val rule = Rec.seriesFor(c.id, p.title)
+            if (planned != null) row.addView(act.label(if (planned.recording) "● REC" else "●", 13f, Col.CORAL, true), lp(WRAP, WRAP).apply { leftMargin = dp(10) })
+            if (rule != null) row.addView(act.label("◎", 14f, Col.CORAL, true), lp(WRAP, WRAP).apply { leftMargin = dp(8) })
             row.setOnFocusChangeListener { v, has -> if (has) { showDetails(p); keepVisible(v) } }
             row.setOnKeyListener { _, code, ev ->
                 if (ev.action == KeyEvent.ACTION_DOWN && code == KeyEvent.KEYCODE_DPAD_LEFT) { shift(-1); true }
-                else if (ev.action == KeyEvent.ACTION_DOWN && code == KeyEvent.KEYCODE_DPAD_RIGHT) { recBtn.requestFocus(); true }
+                else if (ev.action == KeyEvent.ACTION_DOWN && code == KeyEvent.KEYCODE_DPAD_RIGHT) { shift(1); true }
                 else false
             }
-            row.setOnClickListener { recBtn.requestFocus() }
+            row.setOnClickListener { act.openRecordBox(c, p, fromGuide = true) }
             list.addView(row, lp(MATCH, WRAP).apply { bottomMargin = dp(6) })
             if (firstRow == null) firstRow = row
         }
@@ -197,10 +198,17 @@ class GuideOverlay(private val act: MainActivity) : FrameLayout(act) {
             dTime.text = "No programme information"
             dDesc.text = ""
             dBar.visibility = View.GONE
-            recBtn.visibility = View.GONE; seriesBtn.visibility = View.GONE
+            dState.text = ""
             return
         }
-        recBtn.visibility = View.VISIBLE; seriesBtn.visibility = View.VISIBLE
+        val c = ch
+        val planned = if (c != null) Rec.plannedAt(c.id, p.start) else null
+        val rule = if (c != null) Rec.seriesFor(c.id, p.title) else null
+        dState.text = when {
+            planned?.recording == true -> "● Recording now"
+            planned != null -> "● Will be recorded"
+            else -> ""
+        } + (if (rule != null) (if (planned != null) "  ·  " else "") + "◎ Every episode" else "")
         dTitle.text = p.title
         val mins = ((p.end - p.start) / 60000L).toInt()
         dTime.text = "${Epg.day(p.start)}  ${Epg.hm(p.start)}–${Epg.hm(p.end)}   ·   $mins min"

@@ -31,6 +31,11 @@ class MainActivity : Activity() {
     private lateinit var options: Options
     private lateinit var guide: GuideOverlay
     private lateinit var recordings: RecordingsOverlay
+    lateinit var choice: ChoiceBox
+    private lateinit var recPill: TextView
+    private var lastBack = 0L
+    private var liveStopped = false
+    private val seenKeys = HashSet<Int>()
     private lateinit var voice: VoiceOverlay
     private lateinit var status: TextView
     private lateinit var numberView: TextView
@@ -100,10 +105,24 @@ class MainActivity : Activity() {
         root.addView(guide, FrameLayout.LayoutParams(MATCH, MATCH))
         recordings = RecordingsOverlay(this)
         root.addView(recordings, FrameLayout.LayoutParams(MATCH, MATCH))
+        recPill = label("", 15f, Col.TEXT, true).apply {
+            background = rounded(0xCC030725.toInt(), dp(20).toFloat(), dp(1), Col.CORAL)
+            setPadding(dp(16), dp(8), dp(16), dp(8)); visibility = View.GONE
+        }
+        root.addView(recPill, FrameLayout.LayoutParams(WRAP, WRAP).apply { gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL; setMargins(0, dp(28), 0, 0) })
+        choice = ChoiceBox(this)
+        root.addView(choice, FrameLayout.LayoutParams(MATCH, MATCH))
         voice = VoiceOverlay(this)
         root.addView(voice, FrameLayout.LayoutParams(MATCH, MATCH))
+        status.bringToFront()          // messages show above every screen
 
         setContentView(root)
+        Rec.listeners.add {
+            refreshRecMarks()
+            recordings.refresh()
+            guide.refreshIfOpen()
+            grid.refreshMarks()
+        }
 
         player = RelayPlayer(this, playerView, RelayConfig())
         player.onGiveUp = { msg -> showStatus(msg, 10_000) }
@@ -136,6 +155,7 @@ class MainActivity : Activity() {
                 channels = chans
                 Telemetry.start(prefs.device, cfg.logEveryMs, cfg.telemetry)
                 Epg.start()
+                Rec.start()
                 player.updateConfig(cfg)
                 player.init()
                 player.setResize(prefs.resizeMode)
@@ -148,6 +168,7 @@ class MainActivity : Activity() {
     }
 
     fun playChannel(ch: Channel) {
+        h.post { refreshRecMarks() }
         val before = current
         if (before != null && before.id != ch.id) prefs.prevChannelId = before.id
         current = ch
@@ -182,6 +203,114 @@ class MainActivity : Activity() {
     fun closeGuide() { guide.close(); playerView.requestFocus() }
     fun openRecordings() { osd.hideNow(); grid.close(); options.close(); recordings.open() }
     fun closeRecordings() { recordings.close(); playerView.requestFocus() }
+
+    fun choiceOpen(): Boolean = choice.isOpen
+    fun goPrevious() = previousChannel()
+    fun channelName(id: String): String = channels.firstOrNull { it.id == id }?.name ?: id
+
+    // ---------------- recording ----------------
+
+    /** The record box: for the programme [prog] (from the guide) or what is on now. */
+    fun openRecordBox(ch: Channel, prog: Prog?, fromGuide: Boolean = false) {
+        val now = System.currentTimeMillis()
+        val p = prog ?: Epg.now(ch.id)
+        val live = p == null || (p.start <= now && now < p.end)
+        val active = Rec.activeFor(ch.id)
+        if (live && active != null && !fromGuide) { askStopRecording(active); return }
+        val planned = p?.let { Rec.plannedAt(ch.id, it.start) }
+        val rule = p?.let { Rec.seriesFor(ch.id, it.title) }
+        val list = ArrayList<Choice>()
+        if (p != null) {
+            when {
+                planned != null && planned.recording -> list.add(Choice("■  Stop this recording", danger = true) { askStopRecording(planned) })
+                planned != null -> list.add(Choice("✕  Cancel this recording", Rec.whenText(planned.start, planned.end), danger = true) {
+                    Rec.cancel(planned.id) { ok, e -> toast(if (ok) "Recording cancelled" else (e ?: "Could not cancel it")) }
+                })
+                else -> {
+                    val until = Epg.hm(p.end + 300_000L)
+                    list.add(Choice("●  Record this programme",
+                        if (live) "Until $until (5 min extra). Starts from 2 min ago."
+                        else "${Epg.day(p.start)} ${Epg.hm(p.start - 120_000L)}–$until (2 min early, 5 min late)") { startRec(ch, p, false, live) })
+                }
+            }
+            if (rule == null) list.add(Choice("◎  Record every episode", "Every \"${p.title}\" on ${ch.name}, from the TV guide") { startRec(ch, p, true, live) })
+            else list.add(Choice("◎  Stop recording every episode", "Keeps what is already recorded") {
+                Rec.delSeries(rule.id, false) { ok, _ -> toast(if (ok) "Series recording stopped" else "Could not stop it") }
+            })
+        }
+        if (live && active == null) {
+            for ((label, mins) in listOf("Record 30 min" to 30, "Record 1 hour" to 60, "Record 2 hours" to 120))
+                list.add(Choice(label) { startTimed(ch, p, mins) })
+        }
+        if (fromGuide && live && ch.id != current?.id) list.add(Choice("▶  Watch now") { closeGuide(); playChannel(ch) })
+        list.add(Choice("Cancel") {})
+        val sub = when {
+            p == null -> "No TV guide for this channel"
+            live -> "Now · ${Epg.hm(p.start)}–${Epg.hm(p.end)} · ends in ${(p.end - now) / 60000} min"
+            else -> "${Epg.day(p.start)} · ${Epg.hm(p.start)}–${Epg.hm(p.end)}"
+        }
+        osd.hideNow()
+        choice.show("Record on ${ch.name}", p?.title ?: ch.name, sub, list)
+    }
+
+    private fun startRec(ch: Channel, p: Prog, series: Boolean, live: Boolean) {
+        val start = if (live) System.currentTimeMillis() else p.start
+        Rec.add(ch.id, start, p.end, p.title, p.desc, series, live) { ok, err ->
+            if (!ok) toast("Could not record: ${err ?: "the server did not answer"}")
+            else toast(when {
+                series -> "◎ Recording every episode of ${p.title}"
+                live -> "● Recording started: ${p.title} on ${ch.name}"
+                else -> "● Will record: ${p.title} (${Epg.day(p.start)} ${Epg.hm(p.start)})"
+            })
+        }
+    }
+
+    private fun startTimed(ch: Channel, p: Prog?, mins: Int) {
+        val now = System.currentTimeMillis()
+        Rec.add(ch.id, now, now + mins * 60_000L, p?.title ?: "${ch.name} recording", p?.desc ?: "", false, true) { ok, err ->
+            toast(if (ok) "● Recording ${ch.name} for $mins min" else "Could not record: ${err ?: "the server did not answer"}")
+        }
+    }
+
+    fun askStopRecording(r: RecItem) {
+        choice.show("Recording on ${channelName(r.ch)}", "Stop recording \"${r.title}\"?", "Recorded so far: ${Rec.mins(r.durSec)}", listOf(
+            Choice("No, keep recording") {},
+            Choice("Yes, stop now", danger = true) {
+                Rec.stop(r.id) { ok, _ -> toast(if (ok) "Recording stopped and saved" else "Could not stop it") }
+            }))
+    }
+
+    /** The REC badge at the top while the channel you watch is recording. */
+    fun refreshRecMarks() {
+        val r = current?.let { Rec.activeFor(it.id) }
+        if (r != null) {
+            recPill.text = "●  REC   ${r.title}  ·  until ${Epg.hm(r.end + 300_000L)}"
+            recPill.visibility = View.VISIBLE
+        } else recPill.visibility = View.GONE
+    }
+
+    /** Play a recording on its own screen; live TV pauses meanwhile. */
+    fun playRecording(r: RecItem, fromMs: Long) {
+        player.pauseLive()
+        liveStopped = true
+        startActivity(Intent(this, PlaybackActivity::class.java)
+            .putExtra(PlaybackActivity.EXTRA_ID, r.id)
+            .putExtra(PlaybackActivity.EXTRA_TITLE, r.title)
+            .putExtra(PlaybackActivity.EXTRA_CHANNEL, channelName(r.ch))
+            .putExtra(PlaybackActivity.EXTRA_WHEN, Rec.whenText(r.start, r.end))
+            .putExtra(PlaybackActivity.EXTRA_START_MS, fromMs)
+            .putExtra(PlaybackActivity.EXTRA_DUR, r.durSec))
+    }
+
+    /** Back while watching: previous channel; twice quickly leaves the app. */
+    private fun onBackWatching() {
+        val now = android.os.SystemClock.uptimeMillis()
+        if (now - lastBack < 1500) { finish(); return }
+        lastBack = now
+        val prev = allChannels().firstOrNull { it.id == prefs.prevChannelId && it.id != current?.id }
+        if (prev != null) { playChannel(prev); showStatus("Back again quickly to leave ZapTV", 1500) }
+        else showStatus("Press Back again to leave ZapTV", 1500)
+    }
 
     fun toast(text: String) = showStatus(text)
 
@@ -253,14 +382,19 @@ class MainActivity : Activity() {
         val down = event.action == KeyEvent.ACTION_DOWN
         val up = event.action == KeyEvent.ACTION_UP
         val code = event.keyCode
+        if (down && seenKeys.add(code)) Telemetry.event("key", current?.id, mapOf("code" to code, "name" to KeyEvent.keyCodeToString(code)))
 
+        if (choice.isOpen) {
+            if (choice.handleKey(event)) return true
+            return super.dispatchKeyEvent(event)
+        }
         if (voice.visibility == View.VISIBLE) {
             if (down && code == KeyEvent.KEYCODE_BACK) voice.close()
             if (up && (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER)) okDown = false
             return true
         }
         if (recordings.visibility == View.VISIBLE) {
-            if (down && code == KeyEvent.KEYCODE_BACK) { closeRecordings(); return true }
+            if (down && code == KeyEvent.KEYCODE_BACK) { if (!recordings.back()) closeRecordings(); return true }
             return super.dispatchKeyEvent(event)
         }
         if (guide.visibility == View.VISIBLE) {
@@ -276,6 +410,25 @@ class MainActivity : Activity() {
         if (grid.visibility == View.VISIBLE) {
             if (down && code == KeyEvent.KEYCODE_BACK) { closeGrid(); return true }
             return super.dispatchKeyEvent(event)
+        }
+
+        // This remote: Right = quick menu, Left = TV guide, Back = previous channel
+        // (twice quickly = leave), mic = voice command (if Google TV passes it on).
+        if (code == KeyEvent.KEYCODE_SEARCH || code == KeyEvent.KEYCODE_VOICE_ASSIST || code == KeyEvent.KEYCODE_ASSIST) {
+            if (down && event.repeatCount == 0 && channels.isNotEmpty()) startVoice()
+            return true
+        }
+        if (code == KeyEvent.KEYCODE_DPAD_RIGHT) {
+            if (down && event.repeatCount == 0) { if (channels.isEmpty()) openSettings() else openOptions() }
+            return true
+        }
+        if (code == KeyEvent.KEYCODE_DPAD_LEFT) {
+            if (down && event.repeatCount == 0 && channels.isNotEmpty()) openGuide(null)
+            return true
+        }
+        if (code == KeyEvent.KEYCODE_BACK) {
+            if (down && event.repeatCount == 0) onBackWatching()
+            return true
         }
 
         // OK: short press = channel grid, hold = voice command (when voice is on "Hold OK")
@@ -352,6 +505,13 @@ class MainActivity : Activity() {
         if (prefs.showClock) { clockView.visibility = View.VISIBLE; clockTick.run() } else clockView.visibility = View.GONE
         if (channels.isNotEmpty()) player.setResize(prefs.resizeMode)
         if (channels.isEmpty() && prefs.m3uUrl.isNotBlank()) loadAndStart()
+        if (liveStopped) {
+            liveStopped = false
+            if (PlaybackActivity.goLive) { PlaybackActivity.goLive = false; recordings.close(); playerView.requestFocus() }
+            current?.let { playChannel(it) }
+            Rec.refresh()
+        }
+        refreshRecMarks()
     }
 
     override fun onPause() {

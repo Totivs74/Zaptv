@@ -13,6 +13,7 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
     private val title = act.label("", 22f, Col.TEXT, true)
     private val sub = act.label("", 15f, Col.MUTED)
     private val live = act.label("● LIVE", 12f, Col.CORAL, true)
+    private val rec = act.label("● REC", 12f, 0xFFFFFFFF.toInt(), true)
     private val nowLine = act.label("", 15f, Col.TEXT)
     private val bar = act.progressBar(0f)
     private val nextLine = act.label("", 14f, Col.MUTED)
@@ -35,6 +36,9 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
         val row = act.hbox()
         row.addView(sub, lp(0, WRAP, 1f))
         row.addView(live, lp(WRAP, WRAP).apply { leftMargin = dp(12) })
+        rec.background = rounded(0xFFC2361C.toInt(), dp(5).toFloat())
+        rec.setPadding(dp(7), dp(1), dp(7), dp(1))
+        row.addView(rec, lp(WRAP, WRAP).apply { leftMargin = dp(10) })
         info.addView(row, lp(MATCH, WRAP).apply { topMargin = dp(6) })
         // TV guide: what is on now (with a progress bar) and next
         for (t in listOf(nowLine, nextLine)) { t.isSingleLine = true; t.ellipsize = android.text.TextUtils.TruncateAt.END }
@@ -56,6 +60,7 @@ class Osd(private val act: MainActivity) : FrameLayout(act) {
         fallback.text = ch.name
         Logos.load(ch.logo, logo, fallback)
         sub.text = ch.group.ifBlank { "Live TV" }
+        rec.visibility = if (Rec.activeFor(ch.id) != null) View.VISIBLE else View.GONE
         val now = Epg.now(ch.id)
         val next = Epg.next(ch.id)
         if (now != null) {
