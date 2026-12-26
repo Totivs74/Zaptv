@@ -54,11 +54,11 @@ object Rec {
     fun refresh(after: (() -> Unit)? = null) {
         Thread {
             load()
-            h.post { notifyAll(); after?.invoke() }
+            h.post { fireChanged(); after?.invoke() }
         }.start()
     }
 
-    private fun notifyAll() { for (l in listeners.toList()) try { l() } catch (_: Exception) {} }
+    private fun fireChanged() { for (l in listeners.toList()) try { l() } catch (_: Exception) {} }
 
     private fun load() {
         val base = Relay.base
@@ -123,7 +123,7 @@ object Rec {
                 err = if (o.isNull("error")) null else o.optString("error")
             } catch (_: Exception) {}
             load()
-            h.post { notifyAll(); done(ok, err) }
+            h.post { fireChanged(); done(ok, err) }
         }.start()
     }
 
